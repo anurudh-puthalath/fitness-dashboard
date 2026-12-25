@@ -70,3 +70,8 @@ test("today's single-arm cable kickback is a known history lift, not a new name"
 test("\"Decline cable\" (24 Dec) is the decline cable press", () => {
   assert.equal(lookup("Decline cable").name, "Decline cable press");
 });
+
+test("25 Dec's \"Single arm\" and \"Machine forearms curl\" are the Pull A row and wrist curl", () => {
+  assert.equal(lookup("Single arm").name, "Single-arm machine row");
+  assert.equal(lookup("Machine forearms curl").name, "DB wrist curl");
+});
