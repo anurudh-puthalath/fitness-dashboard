@@ -22,7 +22,7 @@ function weightCard(width) {
   const step = Math.max(1, Math.ceil(span / Math.max(2, Math.floor(width / 110))));
   const xLabels = [];
   for (let i = 0; i <= span; i += step) xLabels.push({ x: i, label: fmtShortDate(addDays(first.weekStart, i * 7)) });
-  const chart = lineChartSVG({ width, height: Math.round(Math.max(160, Math.min(240, width * 0.32))), points, color: "var(--pear-ink)", xLabels, yFmt: v => v.toFixed(1), ariaLabel: "Weekly average weight" });
+  const chart = lineChartSVG({ width, height: Math.round(Math.max(160, Math.min(240, width * 0.32))), points, pulse: true, color: "var(--field-ink)", xLabels, yFmt: v => v.toFixed(1), ariaLabel: "Weekly average weight" });
   const moved = Math.abs(change) < 0.005 ? "Same as" : `${Math.abs(change).toFixed(2)} kg ${change < 0 ? "lighter than" : "heavier than"}`;
   return `<section class="card tint teal weight"><div class="label">${esc(`Weight, average for the week of ${fmtShortDate(last.weekStart)}`)}</div>
 <div class="weight-head"><p class="big num">${esc(last.avgKg.toFixed(2))}<small> kg</small></p>${last.count < 3 ? `<span class="chip">${esc(`${last.count} reading${last.count === 1 ? "" : "s"} that week`)}</span>` : ""}</div>

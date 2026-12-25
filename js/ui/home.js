@@ -62,7 +62,7 @@ function weightCard(state, today) {
   const delta = ch == null ? "" : Math.abs(ch) < 0.005 ? `<span class="delta">Same as last week</span>`
     : `<span class="delta">${esc(Math.abs(ch).toFixed(2))} kg ${ch < 0 ? "lighter" : "heavier"}</span> <span>than last week</span>`;
   // Drawn at the sheet's real width once it is on the page, so labels stay 12 px.
-  state.view.weightChart = { points, dots, color: "var(--pear-ink)", xLabels, yFmt: v => v.toFixed(1), ariaLabel: `Weekly average weight, ${points.length} weeks` };
+  state.view.weightChart = { points, dots, pulse: true, color: "var(--field-ink)", xLabels, yFmt: v => v.toFixed(1), ariaLabel: `Weekly average weight, ${points.length} weeks` };
   const chart = lineChartSVG({ width: 340, height: 160, ...state.view.weightChart });
   const sinceLine = since(state, wk);
   return `<section class="card tint teal weight">
@@ -75,14 +75,14 @@ ${delta ? `<p class="sub" style="opacity:1;margin-top:4px">${delta}</p>` : ""}
 }
 
 function weekTiles(state, today) {
-  const tiles = weekStrip(state.days, today).map(t => {
+  const tiles = weekStrip(state.days, today).map((t, i) => {
     const label = t.isToday ? "Today" : t.dow;
     const ses = t.session || "Off";
     const href = t.state === "done" ? ` href="#day-${esc(t.date)}"` : "";
     const inner = `<span class="dow">${esc(label)}</span><span class="ses">${esc(ses)}</span>`;
     const desc = { done: "done", today: "today", planned: "planned", rest: "rest", off: "no session" }[t.state];
     const aria = `aria-label="${esc(`${fmtDay(t.date)}: ${ses}, ${desc}`)}"`;
-    return `<li>${href ? `<a class="wk ${t.state}"${href} ${aria}>${inner}</a>` : `<span class="wk ${t.state}" role="img" ${aria}>${inner}</span>`}</li>`;
+    return `<li style="--i:${i}">${href ? `<a class="wk ${t.state}"${href} ${aria}>${inner}</a>` : `<span class="wk ${t.state}" role="img" ${aria}>${inner}</span>`}</li>`;
   }).join("");
   return `<ol class="week" aria-label="This week">${tiles}</ol>`;
 }

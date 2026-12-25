@@ -1,29 +1,34 @@
-/* Card stock: cream paper, blue-black ink, pear for the one main thing, mint for progress,
-   coral for protein and warnings, blue for links. Light and dark. */
+/* Card stock, pine edition: soft cream paper, green-black ink, one pine field for the main thing,
+   sage for progress, clay for protein and warnings, slate blue for links. Light and dark. */
 :root{
   color-scheme:light dark;
-  --paper:light-dark(#F9F4E6,#17150F);
-  --paper-2:light-dark(#F3ECD8,#1F1C15);
-  --paper-3:light-dark(#EBE2C8,#2A261D);
-  --card:light-dark(#FDFBF4,#232019);
-  --ink:light-dark(#1B2230,#F4EDDC);
-  --ink-2:light-dark(#2A3242,#E2D9C4);
-  --muted:light-dark(#5A6170,#B5AB93);
-  --rule:light-dark(#E6DDC6,#383227);
-  --edge:light-dark(#D6C9A3,#0C0B08);
-  --shadow:light-dark(rgba(27,34,48,.22),rgba(0,0,0,.55));
-  --pear:#EFD247;--pear-deep:light-dark(#C9A52A,#9C8019);--pear-ink:#1B2230;--on-pear-card:#FDFBF4;--on-pear-muted:#5A6170;
-  --blue:light-dark(#2B5FBF,#94B6F2);--blue-bg:light-dark(#DDE7F8,#1C2740);--blue-ink:light-dark(#1E3F80,#D3DFF7);
-  --coral:light-dark(#C2452F,#F28C7C);--coral-bg:light-dark(#FFDAD3,#3E231E);--coral-ink:light-dark(#7A2A1F,#FFCDC4);--coral-edge:light-dark(#F0B2A6,#0C0B08);
-  --mint:light-dark(#2F9A5E,#73D29C);--mint-bg:light-dark(#D3F0DE,#173426);--mint-ink:light-dark(#1D5A38,#C2EBD2);--mint-edge:light-dark(#8FD2AB,#0C0B08);
+  --paper:light-dark(#F4EFE4,#111714);
+  --paper-2:light-dark(#ECE5D6,#18201C);
+  --paper-3:light-dark(#E2D9C7,#212B26);
+  --card:light-dark(#FBF8F1,#1A231F);
+  --ink:light-dark(#1E2925,#ECE6DA);
+  --ink-2:light-dark(#2C3833,#DAD3C4);
+  --muted:light-dark(#5A655F,#A3ACA4);
+  --rule:light-dark(#E1D8C6,#2A3530);
+  --edge:light-dark(#D2C6AF,#090D0B);
+  --shadow:light-dark(rgba(30,41,37,.2),rgba(0,0,0,.55));
+  /* The one rich field: pine green with cream on it. */
+  --field:light-dark(#2F5B4E,#2F5C4F);--field-edge:light-dark(#1E3F35,#17322A);--field-ink:#F3EEE3;--field-line:rgba(243,238,227,.2);
+  --on-field-card:#F3EEE3;--on-field-ink:#1E3F35;--on-field-muted:#5A655F;
+  --blue:light-dark(#2E6A86,#8CC2D9);--blue-bg:light-dark(#DCE8EC,#1A2C33);--blue-ink:light-dark(#24505F,#CFE5EC);
+  --coral:light-dark(#A9503A,#E6957F);--coral-bg:light-dark(#F1DDD3,#3A2621);--coral-ink:light-dark(#6E3324,#F4D3C8);--coral-edge:light-dark(#DDB8A8,#090D0B);
+  --mint:light-dark(#3E8A62,#7CC79C);--mint-bg:light-dark(#DCEADF,#1A3326);--mint-ink:light-dark(#2A5440,#C6E6D1);--mint-edge:light-dark(#B3D1BD,#090D0B);
+  /* The little sky beside the greeting. */
+  --sky-morning:light-dark(#F2E3CF,#2A2822);--sky-afternoon:light-dark(#DCE9E5,#1B2B29);--sky-evening:light-dark(#EFD6C6,#2E221E);--sky-night:light-dark(#27363C,#131C21);
+  --sun:light-dark(#E2A858,#E0B46C);--sun-low:light-dark(#D9825F,#DE8B68);--cloud:light-dark(#FBF8F1,#3A4741);--hill-far:light-dark(#7FA08F,#2A4A3F);--moon:#F3EEE3;
 
-  /* Roles the screens use: weight is the pear field, calories plain card, protein coral,
-     steps mint, sessions and figures blue. */
-  --teal-bg:var(--pear);--teal:var(--pear-ink);--teal-ring:var(--pear-deep);--teal-ink:var(--pear-ink);
-  --amber-bg:var(--card);--amber:var(--pear-deep);--amber-ring:var(--paper-3);--amber-ink:var(--ink);
+  /* Roles the screens use: weight and the day header are the pine field, calories a plain card,
+     protein clay, steps sage, sessions and figures blue. */
+  --teal-bg:var(--field);--teal:var(--field-ink);--teal-ring:var(--field-line);--teal-ink:var(--field-ink);
+  --amber-bg:var(--card);--amber:var(--field);--amber-ring:var(--paper-3);--amber-ink:var(--ink);
   --coral-ring:var(--coral-edge);
   --green-bg:var(--mint-bg);--green:var(--mint);--green-ring:var(--mint-edge);--green-ink:var(--mint-ink);
-  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#B9CCEE,#2C3B5C);--violet-ink:var(--blue-ink);
+  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#B7CFD8,#2A4049);--violet-ink:var(--blue-ink);
   --up:var(--mint);--down:var(--coral);--same:var(--muted);--sub:var(--muted);--line:var(--rule);--bg:var(--paper);
 
   --display:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
@@ -31,7 +36,7 @@
   --serif:var(--display);
   --r:24px;--r-stock:16px;
   --ease-snap:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .44 0 0 0 0 .3 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .44 0 0 0 0 .36 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}

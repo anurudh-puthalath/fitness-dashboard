@@ -55,6 +55,7 @@ async function render(reason = "nav") {
     if (token !== renderToken) return;
     state.now = new Date();
     viewEl.innerHTML = "";
+    viewEl.classList.toggle("enter", reason !== "data");
     await mod[fn](viewEl, state, route.arg);
     shown = route;
     footer();
@@ -149,7 +150,7 @@ async function startSignIn(btn, { quiet = false, selectAccount = false } = {}) {
 function gate() {
   if (state.status === "setup" || state.status === "signin") preloadGoogle();
   const msg = {
-    loading: `<p class="empty">Loading your days…</p>`,
+    loading: `<div class="skel" role="status" aria-label="Loading your days"><div class="sk sk-h"></div><div class="sk sk-strip"></div><div class="sk sk-big"></div><div class="sk sk-row"></div></div>`,
     setup: `<section class="card gate"><h2>Link your Fitness log</h2><p class="sub">Paste the link of the Google Sheet. It is kept on this device only.</p>
 <label class="visually-hidden" for="sheetlink">Sheet link</label><input id="sheetlink" type="url" inputmode="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off">
 <div class="actions"><button class="btn" id="savesheet" type="button">Save</button></div><p class="sub" id="gatemsg" role="alert"></p></section>`,

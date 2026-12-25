@@ -35,3 +35,13 @@ test("a single point draws without a line and without NaN", () => {
   assert.ok(!svg.includes('class="line"'));
   assert.equal((svg.match(/class="pt"/g) || []).length, 1);
 });
+
+test("a pulse ring marks the latest point only when asked", () => {
+  const opts = { width: 300, height: 120, points: [{ x: 0, y: 70 }, { x: 7, y: 71 }], color: "red" };
+  assert.ok(!lineChartSVG(opts).includes('class="pulse"'));
+  const svg = lineChartSVG({ ...opts, pulse: true });
+  assert.equal((svg.match(/class="pulse"/g) || []).length, 1);
+  const last = /class="pt" cx="([\d.]+)" cy="([\d.]+)"[^>]*\/>(?!.*class="pt")/.exec(svg);
+  const ring = /class="pulse" cx="([\d.]+)" cy="([\d.]+)"/.exec(svg);
+  assert.deepEqual([ring[1], ring[2]], [last[1], last[2]]);
+});

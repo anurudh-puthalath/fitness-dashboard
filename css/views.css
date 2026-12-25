@@ -2,7 +2,7 @@
 .home{display:grid;gap:22px}
 .home-main,.home-side{display:grid;gap:22px;align-content:start}
 @media (min-width:1000px){.home{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}}
-.hello h1{font-size:32px;line-height:1.05;letter-spacing:-.025em}
+.hello h1{font-size:28px;line-height:1.08;letter-spacing:-.025em}
 .hello p{margin:6px 0 0;font-size:17px;color:var(--muted)}
 @media (min-width:900px){.hello h1{font-size:40px}}
 
@@ -14,13 +14,13 @@
 .wk.done{background:var(--mint-bg);color:var(--mint-ink);box-shadow:0 4px 0 0 var(--mint-edge);transition:translate 120ms var(--ease-snap),box-shadow 120ms var(--ease-snap)}
 a.wk.done:hover{translate:0 -2px;box-shadow:0 6px 0 0 var(--mint-edge)}
 a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
-.wk.today{background:var(--pear);color:var(--pear-ink);box-shadow:0 4px 0 0 var(--pear-deep);translate:0 -6px}
+.wk.today{background:var(--field);color:var(--field-ink);box-shadow:0 4px 0 0 var(--field-edge);translate:0 -6px}
 .wk.planned{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--edge)}
 .wk.off .ses{opacity:.6}
 @media (min-width:900px){.wk{padding:12px 4px 14px;gap:6px}.wk .dow{font-size:13px}.wk .ses{font-size:17px}}
 
 .weight{padding:20px 20px 18px;box-shadow:0 14px 30px -16px var(--shadow)}
-.weight .label{color:var(--pear-ink)}
+.weight .label{color:var(--field-ink)}
 .weight-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:6px}
 .big{margin:8px 0 0;font-size:32px}
 .big small{font-family:var(--display);font-size:16px;font-weight:500;color:inherit}
@@ -28,8 +28,8 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .weight .big{font-size:72px;margin:0}
 .weight .big small{font-size:26px}
 @media (min-width:900px){.weight .big{font-size:96px}}
-.delta{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--on-pear-card);color:var(--pear-ink);font-size:16px;font-weight:700}
-.weight-head .chip{background:var(--on-pear-card);color:var(--pear-ink)}
+.delta{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--on-field-card);color:var(--on-field-ink);font-size:16px;font-weight:700}
+.weight-head .chip{background:var(--on-field-card);color:var(--on-field-ink)}
 .chart-wrap{margin:12px -4px 0}
 .chart{display:block;width:100%;height:auto}
 .chart .grid{stroke:var(--c-ring,var(--rule));stroke-width:1}
@@ -38,7 +38,7 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .chart .pt{fill:var(--stroke);stroke:var(--c-bg,var(--card));stroke-width:2}
 .chart .dot{fill:var(--stroke);opacity:.3}
-.weight .sub{margin:8px 0 0;color:var(--pear-ink);opacity:.8}
+.weight .sub{margin:8px 0 0;color:var(--field-ink);opacity:.8}
 
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .side-head h2{font-size:22px}
@@ -75,7 +75,7 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .fcell.muted{align-self:center}
 .hbar{position:relative;height:10px;border-radius:999px;background:var(--paper-3)}
 .hbar i{display:block;height:100%;border-radius:999px;background:var(--c)}
-.hbar.amber i{background:var(--pear-deep)}
+.hbar.amber i{background:var(--field-edge)}
 .hbar.over i{background:var(--coral)}
 .hbar.partial i{background:repeating-linear-gradient(135deg,var(--c) 0 6px,var(--c-ring) 6px 10px)}
 .mark{position:absolute;top:-3px;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
@@ -83,7 +83,7 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .act{font-size:13px}
 .legend{margin:12px 2px 0}
 .key{display:inline-block;width:12px;height:8px;border-radius:3px;background:var(--c)}
-.key.amber{background:var(--pear-deep)}
+.key.amber{background:var(--field-edge)}
 
 /* ---------- training ---------- */
 .section.first{margin-top:4px}
@@ -99,7 +99,7 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;background:var(--card);font-size:13px;text-align:center}
 .slot strong{font:600 13px/1.15 var(--display)}
 .slot.done{background:var(--mint-bg);color:var(--mint-ink);box-shadow:0 3px 0 0 var(--mint-edge)}.slot.done .sub{color:inherit;opacity:.85}
-.slot.today{background:var(--pear);color:var(--pear-ink)}
+.slot.today{background:var(--field);color:var(--field-ink)}
 .slot.missed strong{color:var(--muted)}
 .next{margin:12px 0 0;font-size:15px}
 @media (min-width:1000px){.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.training-grid .lift{margin-top:0}}
@@ -114,8 +114,8 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .dayhead .big{font-size:48px;margin:6px 0 0}
 .dayhead .note{margin:6px 0 0;font-size:16px}
 .gtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
-.gtile{padding:10px 12px;border-radius:var(--r-stock);background:var(--on-pear-card);color:var(--pear-ink);box-shadow:0 4px 0 0 var(--pear-deep)}
-.gtile span{display:block;font-size:13px;color:var(--on-pear-muted)}
+.gtile{padding:10px 12px;border-radius:var(--r-stock);background:var(--on-field-card);color:var(--on-field-ink);box-shadow:0 4px 0 0 var(--field-edge)}
+.gtile span{display:block;font-size:13px;color:var(--on-field-muted)}
 .gtile strong{font:600 28px/1.1 var(--display)}
 .day-cols{display:grid;gap:0 28px}
 @media (min-width:1000px){.day-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
@@ -153,7 +153,7 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .figure{display:block;width:100%;height:auto}
 .figure .fg-body{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .figure .fg-body.far{opacity:.38}
-.figure .fg-body.head{fill:var(--pear)}
+.figure .fg-body.head{fill:var(--mint-bg)}
 .figure .fg-gear{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .figure .fg-gear.thick{stroke-width:4.5}
 .figure .fg-pad{fill:var(--paper-3)}
@@ -184,4 +184,51 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .notices{display:grid;gap:8px;margin-bottom:14px}
 .notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .more a,.section.first .more a{display:inline-flex;align-items:center;min-height:44px}
-.teal .up,.teal .down,.teal .same{color:var(--pear-ink)}
+.teal .up,.teal .down,.teal .same{color:var(--field-ink)}
+
+/* ---------- the little sky ---------- */
+.hello{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sky{flex:none;width:84px;height:64px;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+.sky svg{display:block;width:100%;height:100%}
+.sky-morning{background:var(--sky-morning)}.sky-afternoon{background:var(--sky-afternoon)}.sky-evening{background:var(--sky-evening)}.sky-night{background:var(--sky-night)}
+.sky .sun circle{fill:var(--sun)}.sky .sun .rays path{stroke:var(--sun);stroke-width:2.2;stroke-linecap:round;fill:none}
+.sky-evening .sun circle{fill:var(--sun-low)}.sky-evening .sun .rays path{stroke:var(--sun-low)}
+.sky .cloud ellipse{fill:var(--cloud)}
+.sky .hill2{fill:var(--hill-far)}.sky .hill1{fill:var(--field)}
+.sky .moon circle{fill:var(--moon)}.sky .moon .moon-cut{fill:var(--sky-night)}
+.sky .star{fill:var(--moon)}
+@media (min-width:900px){.sky{width:112px;height:84px;border-radius:22px}}
+
+/* ---------- loading ---------- */
+.skel{display:grid;gap:16px}
+.sk{border-radius:var(--r);background:linear-gradient(100deg,var(--paper-2) 30%,var(--paper-3) 50%,var(--paper-2) 70%);background-size:300% 100%;animation:shimmer 1.6s ease-in-out infinite}
+.sk-h{height:64px;width:70%}.sk-strip{height:62px}.sk-big{height:300px}.sk-row{height:120px}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ---------- motion: entrances once per screen, a few slow loops ---------- */
+@keyframes rise{from{opacity:0;translate:0 12px}}
+@keyframes pop{from{opacity:0;scale:.82}}
+@keyframes breathe{0%{box-shadow:0 4px 0 0 var(--field-edge),0 0 0 0 color-mix(in srgb,var(--field) 45%,transparent)}70%,100%{box-shadow:0 4px 0 0 var(--field-edge),0 0 0 9px color-mix(in srgb,var(--field) 0%,transparent)}}
+@keyframes ring{0%{scale:1;opacity:.75}80%,100%{scale:2.8;opacity:0}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes drift{from{translate:0 0}to{translate:30px 0}}
+@keyframes bob{from{translate:0 0}to{translate:0 -2px}}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+@keyframes pillIn{from{scale:.9;opacity:.5}}
+.enter .home-main>*,.enter .home-side>*,.enter>.section,.enter>.card,.enter .day-cols>*>.section,.enter .exlist>.ex,.enter .grid2>.card,.enter .list,.enter .meals{animation:rise .5s var(--ease-snap) both}
+.enter .home-main>:nth-child(2),.enter .home-side>:nth-child(2),.enter .exlist>.ex:nth-child(2),.enter .grid2>.card:nth-child(2){animation-delay:70ms}
+.enter .home-main>:nth-child(3),.enter .home-side>:nth-child(3),.enter .exlist>.ex:nth-child(3),.enter .grid2>.card:nth-child(3){animation-delay:140ms}
+.enter .home-main>:nth-child(4),.enter .home-side>:nth-child(4),.enter .exlist>.ex:nth-child(4),.enter .grid2>.card:nth-child(4){animation-delay:210ms}
+.enter .exlist>.ex:nth-child(n+5){animation-delay:280ms}
+.enter .wk{animation:pop .5s var(--ease-spring) calc(120ms + var(--i,0) * 45ms) both}
+.wk.today{animation:breathe 3s ease-out 1.4s infinite}
+.enter .wk.today{animation:pop .5s var(--ease-spring) calc(120ms + var(--i,0) * 45ms) both,breathe 3s ease-out 1.4s infinite}
+.enter .tag.up{animation:pop .45s var(--ease-spring) .5s both}
+.chart .pulse{fill:none;stroke:var(--stroke);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out 1.6s infinite}
+.sky .rays{transform-box:fill-box;transform-origin:center;animation:spin 48s linear infinite}
+.sky .sun circle{transform-box:fill-box;transform-origin:center;animation:bob 3.5s ease-in-out infinite alternate}
+.sky .cloud{animation:drift 14s ease-in-out infinite alternate}
+.sky .moon{animation:bob 4s ease-in-out infinite alternate}
+.sky .star{animation:twinkle 2.2s ease-in-out infinite alternate}.sky .star.s2{animation-delay:-.8s}.sky .star.s3{animation-delay:-1.5s}
+.tab[aria-current=page]{animation:pillIn .35s var(--ease-spring)}
+@media (prefers-reduced-motion:reduce){.enter *,.wk,.chart .pulse,.sky *,.tab,.sk{animation:none!important}}
