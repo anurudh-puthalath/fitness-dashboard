@@ -1,5 +1,6 @@
 // Boot: theme, router, data loading. Views receive one state object and draw into #view.
 import { ICONS } from "./ui/icons.js";
+import { initChartTips } from "./ui/charts.js";
 import { esc } from "./ui/format.js";
 import { readableDays } from "./lib/schema.js";
 import { parseRoute as routeOf, shouldRender } from "./lib/route.js";
@@ -112,6 +113,7 @@ document.getElementById("theme").addEventListener("click", () => {
   applyTheme(next);
 });
 applyTheme(readTheme());
+initChartTips();
 
 for (const el of document.querySelectorAll("[data-icon]")) el.innerHTML = ICONS[el.dataset.icon];
 document.getElementById("refresh").innerHTML = ICONS.refresh;

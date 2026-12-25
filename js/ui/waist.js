@@ -14,7 +14,7 @@ export function waistCard(state) {
     weeks.set(wk, [...(weeks.get(wk) || []), r.cm]);
   }
   const keys = [...weeks.keys()].sort().slice(-12);
-  const points = keys.map(k => ({ x: daysBetween(keys[0], k) / 7, y: weeks.get(k).reduce((a, b) => a + b, 0) / weeks.get(k).length }));
+  const points = keys.map(k => { const cm = weeks.get(k).reduce((a, b) => a + b, 0) / weeks.get(k).length; return { x: daysBetween(keys[0], k) / 7, y: cm, tip: { t: `Week of ${fmtShortDate(k)}`, v: `${cm.toFixed(1)} cm` } }; });
   const change = points.length > 1 ? points[points.length - 1].y - points[0].y : null;
   const chart = points.length > 1 ? `<div class="chart-wrap">${lineChartSVG({ width: 300, height: 120, points, color: "var(--violet)", xLabels: [{ x: 0, label: fmtShortDate(keys[0]) }, { x: points[points.length - 1].x, label: fmtShortDate(keys[keys.length - 1]) }], yFmt: v => v.toFixed(0), ariaLabel: "Weekly average waist" })}</div>` : "";
   return `<section class="card tint violet waist"><div class="label"><span class="tile">${ICONS.ruler}</span>Waist</div>

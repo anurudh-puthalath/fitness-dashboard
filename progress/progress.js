@@ -1,6 +1,7 @@
 // Shareable progress: weekly-average weight and lift progress, from progress.json beside this page
 // (weekly averages and lift numbers only: no food, feedback, grades, steps or daily weights).
-import { lineChartSVG } from "../js/ui/charts.js";
+import { lineChartSVG, initChartTips } from "../js/ui/charts.js";
+initChartTips();
 import { esc, fmtShortDate } from "../js/ui/format.js";
 import { daysBetween, addDays } from "../js/lib/dates.js";
 
@@ -17,7 +18,7 @@ function weightCard(width) {
   if (!weeks.length) return `<section class="card tint teal weight"><div class="label">Weight</div><p class="big num">No weigh-ins yet</p></section>`;
   const first = weeks[0], last = weeks[weeks.length - 1];
   const change = last.avgKg - first.avgKg;
-  const points = weeks.map(w => ({ x: daysBetween(first.weekStart, w.weekStart) / 7, y: w.avgKg }));
+  const points = weeks.map(w => ({ x: daysBetween(first.weekStart, w.weekStart) / 7, y: w.avgKg, tip: { t: `Week of ${fmtShortDate(w.weekStart)}`, v: `${w.avgKg.toFixed(2)} kg average` } }));
   const span = points[points.length - 1].x;
   const step = Math.max(1, Math.ceil(span / Math.max(2, Math.floor(width / 110))));
   const xLabels = [];
@@ -37,7 +38,7 @@ function liftCard(width) {
   const series = data.lifts[lift];
   const body = series.every(p => p.w === 0);
   const start = series[0].date;
-  const points = series.map(p => ({ x: daysBetween(start, p.date), y: body ? p.r : p.w }));
+  const points = series.map(p => ({ x: daysBetween(start, p.date), y: body ? p.r : p.w, tip: { t: fmtShortDate(p.date), v: body ? `${p.r} reps` : `${p.w} kg × ${p.r}` } }));
   const keep = Math.max(1, Math.ceil(points.length / Math.max(1, Math.floor(width / 36))));
   const labels = body ? [] : series.map((p, i) => ({ x: points[i].x, y: points[i].y, text: `×${p.r}` })).filter((_, i) => (series.length - 1 - i) % keep === 0);
   const span = points[points.length - 1].x || 1;

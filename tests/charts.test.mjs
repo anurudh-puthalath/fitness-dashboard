@@ -45,3 +45,24 @@ test("a pulse ring marks the latest point only when asked", () => {
   const ring = /class="pulse" cx="([\d.]+)" cy="([\d.]+)"/.exec(svg);
   assert.deepEqual([ring[1], ring[2]], [last[1], last[2]]);
 });
+
+import { nearestIndex } from "../js/ui/charts.js";
+test("points and dots with a tip carry it for the overlay, escaped", () => {
+  const svg = lineChartSVG({ width: 300, height: 120, color: "red",
+    points: [{ x: 0, y: 70, tip: { t: "Week of 14 Dec", v: "70.70 kg average" } }, { x: 7, y: 71 }],
+    dots: [{ x: 1, y: 70.5, tip: { t: "Tue <15>", v: "70.50 kg" } }] });
+  assert.match(svg, /class="chart tippable"/);
+  assert.match(svg, /data-tip-t="Week of 14 Dec" data-tip-v="70.70 kg average"/);
+  assert.match(svg, /data-tip-t="Tue &lt;15&gt;"/);
+  assert.match(svg, /tabindex="0"/);
+  assert.equal((svg.match(/data-tip-t=/g) || []).length, 2);
+  assert.ok(!lineChartSVG({ width: 300, height: 120, color: "red", points: [{ x: 0, y: 1 }] }).includes("tippable"));
+});
+
+test("the overlay picks the point nearest the finger or pointer", () => {
+  const pts = [{ x: 10, y: 50 }, { x: 60, y: 40 }, { x: 110, y: 90 }];
+  assert.equal(nearestIndex(pts, 12, 0), 0);
+  assert.equal(nearestIndex(pts, 70, 45), 1);
+  assert.equal(nearestIndex(pts, 300, 300), 2);
+  assert.equal(nearestIndex([], 1, 1), -1);
+});

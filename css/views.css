@@ -262,3 +262,14 @@ body{background:radial-gradient(1100px 620px at 8% -8%,var(--paper-glow),transpa
 .tag{box-shadow:inset 0 1px 0 var(--hi),0 2px 4px -2px var(--shadow)}
 .sky{box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--rule),var(--lift)}
 @media (prefers-reduced-motion:reduce){.tint.teal::after{animation:none;display:none}}
+
+/* ---------- chart value overlay ---------- */
+.chart-wrap{position:relative}
+svg.chart.tippable{touch-action:pan-y;cursor:crosshair;border-radius:12px}
+svg.chart.tippable:focus-visible{outline-offset:4px}
+.chart .guide{stroke:var(--stroke);stroke-width:1.5;stroke-dasharray:3 4;opacity:.55;pointer-events:none}
+.chart .hot{fill:var(--c-bg,var(--card));stroke:var(--stroke);stroke-width:3;pointer-events:none}
+.tipbox{position:absolute;left:0;top:0;z-index:4;display:flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:12px;background:linear-gradient(180deg,var(--card-top),var(--card));color:var(--ink);box-shadow:inset 0 1px 0 var(--hi),0 8px 20px -8px var(--shadow),0 0 0 1px var(--rule);translate:-50% 0;white-space:nowrap;pointer-events:none;opacity:0;scale:.92;transition:opacity 120ms var(--ease-snap),scale 160ms var(--ease-spring)}
+.tipbox.on{opacity:1;scale:1}
+.tipbox .tt{font-size:12px;color:var(--muted);font-weight:700}
+.tipbox .tv{font:600 16px/1.2 var(--display);font-variant-numeric:tabular-nums}

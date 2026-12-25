@@ -51,8 +51,8 @@ function weightCard(state, today) {
   const withData = weeks.filter(k => weekWeight(state.days, k).count);
   const start = withData[0] || wk;
   const idx = k => daysBetween(start, k) / 7;
-  const points = withData.map(k => ({ x: idx(k) + 3 / 7, y: weekWeight(state.days, k).avg }));
-  const dots = withData.flatMap(k => weekWeight(state.days, k).readings.map(r => ({ x: idx(k) + weekday(r.date) / 7, y: r.kg })));
+  const points = withData.map(k => { const ww = weekWeight(state.days, k); return { x: idx(k) + 3 / 7, y: ww.avg, tip: { t: `Week of ${fmtShortDate(k)}`, v: `${ww.avg.toFixed(2)} kg average, ${ww.count} weigh-in${ww.count === 1 ? "" : "s"}` } }; });
+  const dots = withData.flatMap(k => weekWeight(state.days, k).readings.map(r => ({ x: idx(k) + weekday(r.date) / 7, y: r.kg, tip: { t: fmtDay(r.date), v: `${r.kg.toFixed(2)} kg` } })));
   const span = idx(wk) + 1;
   const step = span > 8 ? 3 : span > 4 ? 2 : 1;
   const xLabels = [];

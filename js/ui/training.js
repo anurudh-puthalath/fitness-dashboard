@@ -36,7 +36,7 @@ function liftChartOpts(days, name, width) {
   if (!series.length) return null;
   const body = series.every(p => p.w === 0);
   const start = series[0].date;
-  const points = series.map(p => ({ x: daysBetween(start, p.date), y: body ? p.r : p.w }));
+  const points = series.map(p => ({ x: daysBetween(start, p.date), y: body ? p.r : p.w, tip: { t: fmtDay(p.date), v: body ? `${p.r} reps` : `${p.w} kg × ${p.r}` } }));
   // Rep labels, thinned so they stay readable: about one per 36 px, always the latest.
   const keep = Math.max(1, Math.ceil(points.length / Math.max(1, Math.floor(width / 36))));
   const labels = body ? [] : series
