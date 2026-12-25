@@ -1,34 +1,35 @@
-/* Card stock, pine edition: soft cream paper, green-black ink, one pine field for the main thing,
-   sage for progress, clay for protein and warnings, slate blue for links. Light and dark. */
+/* Card stock, midnight edition: soft ivory paper, indigo-black ink, one midnight-indigo field for the
+   main thing, lavender for progress, peach for protein and warnings, indigo-blue links. Light and dark. */
 :root{
   color-scheme:light dark;
-  --paper:light-dark(#F4EFE4,#111714);
-  --paper-2:light-dark(#ECE5D6,#18201C);
-  --paper-3:light-dark(#E2D9C7,#212B26);
-  --card:light-dark(#FBF8F1,#1A231F);
-  --ink:light-dark(#1E2925,#ECE6DA);
-  --ink-2:light-dark(#2C3833,#DAD3C4);
-  --muted:light-dark(#5A655F,#A3ACA4);
-  --rule:light-dark(#E1D8C6,#2A3530);
-  --edge:light-dark(#D2C6AF,#090D0B);
-  --shadow:light-dark(rgba(30,41,37,.2),rgba(0,0,0,.55));
-  /* The one rich field: pine green with cream on it. */
-  --field:light-dark(#2F5B4E,#2F5C4F);--field-edge:light-dark(#1E3F35,#17322A);--field-ink:#F3EEE3;--field-line:rgba(243,238,227,.2);
-  --on-field-card:#F3EEE3;--on-field-ink:#1E3F35;--on-field-muted:#5A655F;
-  --blue:light-dark(#2E6A86,#8CC2D9);--blue-bg:light-dark(#DCE8EC,#1A2C33);--blue-ink:light-dark(#24505F,#CFE5EC);
-  --coral:light-dark(#A9503A,#E6957F);--coral-bg:light-dark(#F1DDD3,#3A2621);--coral-ink:light-dark(#6E3324,#F4D3C8);--coral-edge:light-dark(#DDB8A8,#090D0B);
-  --mint:light-dark(#3E8A62,#7CC79C);--mint-bg:light-dark(#DCEADF,#1A3326);--mint-ink:light-dark(#2A5440,#C6E6D1);--mint-edge:light-dark(#B3D1BD,#090D0B);
+  --paper:light-dark(#F6F3EE,#121421);
+  --paper-2:light-dark(#EEEAE2,#181B2B);
+  --paper-3:light-dark(#E4DFD5,#212538);
+  --card:light-dark(#FCFAF6,#1A1D2E);
+  --ink:light-dark(#1E2236,#EDEAF2);
+  --ink-2:light-dark(#2B3049,#D9D5E2);
+  --muted:light-dark(#5D6175,#A4A6B8);
+  --rule:light-dark(#E3DED4,#2A2E44);
+  --edge:light-dark(#D3CDC0,#08090F);
+  --shadow:light-dark(rgba(30,34,54,.18),rgba(0,0,0,.55));
+  /* The one rich field: midnight indigo with ivory on it. */
+  --field:light-dark(#2E3A6B,#3A4886);--field-edge:light-dark(#1D2650,#232D5E);--field-ink:#F6F1EA;--field-line:rgba(246,241,234,.2);
+  --on-field-card:#F6F1EA;--on-field-ink:#1D2650;--on-field-muted:#5D6175;
+  --blue:light-dark(#3B4FA0,#9DB0EE);--blue-bg:light-dark(#E1E6F5,#1D2442);--blue-ink:light-dark(#2A3A7A,#D6DEF7);
+  /* Peach for protein and warnings, lavender for progress and done. */
+  --coral:light-dark(#9E5030,#F0A585);--coral-bg:light-dark(#F8E0D3,#3B2721);--coral-ink:light-dark(#7A3B20,#F8D8C8);--coral-edge:light-dark(#E8C1AD,#08090F);
+  --mint:light-dark(#5A54A8,#A9A3E8);--mint-bg:light-dark(#E6E3F5,#25234A);--mint-ink:light-dark(#3B377A,#D9D6F7);--mint-edge:light-dark(#C9C4EA,#08090F);
   /* The little sky beside the greeting. */
-  --sky-morning:light-dark(#F2E3CF,#2A2822);--sky-afternoon:light-dark(#DCE9E5,#1B2B29);--sky-evening:light-dark(#EFD6C6,#2E221E);--sky-night:light-dark(#27363C,#131C21);
-  --sun:light-dark(#E2A858,#E0B46C);--sun-low:light-dark(#D9825F,#DE8B68);--cloud:light-dark(#FBF8F1,#3A4741);--hill-far:light-dark(#7FA08F,#2A4A3F);--moon:#F3EEE3;
+  --sky-morning:light-dark(#F6E2D3,#2B2526);--sky-afternoon:light-dark(#E2E6F2,#1C2033);--sky-evening:light-dark(#F1D5CB,#2E2223);--sky-night:light-dark(#232A4A,#12162A);
+  --sun:light-dark(#E9A27A,#EBAE88);--sun-low:light-dark(#DE8466,#E7967A);--cloud:light-dark(#FCFAF6,#3A3F5A);--hill-far:light-dark(#8E95C4,#3A4270);--moon:#F6F1EA;
 
-  /* Roles the screens use: weight and the day header are the pine field, calories a plain card,
-     protein clay, steps sage, sessions and figures blue. */
+  /* Roles the screens use: weight and the day header are the indigo field, calories a plain card,
+     protein peach, steps lavender, sessions and figures blue. */
   --teal-bg:var(--field);--teal:var(--field-ink);--teal-ring:var(--field-line);--teal-ink:var(--field-ink);
   --amber-bg:var(--card);--amber:var(--field);--amber-ring:var(--paper-3);--amber-ink:var(--ink);
   --coral-ring:var(--coral-edge);
   --green-bg:var(--mint-bg);--green:var(--mint);--green-ring:var(--mint-edge);--green-ink:var(--mint-ink);
-  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#B7CFD8,#2A4049);--violet-ink:var(--blue-ink);
+  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#C5CBE6,#2E3758);--violet-ink:var(--blue-ink);
   --up:var(--mint);--down:var(--coral);--same:var(--muted);--sub:var(--muted);--line:var(--rule);--bg:var(--paper);
 
   --display:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
@@ -36,7 +37,7 @@
   --serif:var(--display);
   --r:24px;--r-stock:16px;
   --ease-snap:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .44 0 0 0 0 .36 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .5 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
