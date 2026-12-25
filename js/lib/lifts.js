@@ -23,6 +23,12 @@ export function topSet(exercise) {
 }
 
 export function compareToLast(day, exercise, history) {
+  const c = compareWithLast(day, exercise, history);
+  return c ? c.result : null;
+}
+
+// Like compareToLast, with the date of the session it compared with: {result, date} or null.
+export function compareWithLast(day, exercise, history) {
   const now = topSet(exercise);
   if (!now || !day.session) return null;
   let last = null;
@@ -33,9 +39,9 @@ export function compareToLast(day, exercise, history) {
   }
   if (!last) return null;
   const before = topSet(last.exercise);
-  if (now.w !== before.w) return now.w > before.w ? "up" : "down";
-  if (now.totalRepsAtTop !== before.totalRepsAtTop) return now.totalRepsAtTop > before.totalRepsAtTop ? "up" : "down";
-  return "same";
+  const result = now.w !== before.w ? (now.w > before.w ? "up" : "down")
+    : now.totalRepsAtTop !== before.totalRepsAtTop ? (now.totalRepsAtTop > before.totalRepsAtTop ? "up" : "down") : "same";
+  return { result, date: last.date };
 }
 
 export function liftSeries(days, name) {

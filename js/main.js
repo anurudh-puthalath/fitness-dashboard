@@ -177,7 +177,7 @@ function footer() {
   if (!f) return;
   const t = loadedTime();
   f.innerHTML = state.status === "ready"
-    ? `<span>From your Fitness log${t ? ` · loaded ${esc(t)}` : ""}${state.refreshError ? ` · <strong>${esc(state.refreshError)}</strong>` : ""}</span><button type="button" id="signout">Sign out</button><button type="button" id="unlink">Change Sheet</button>`
+    ? `<span>From your Fitness log${t ? `, loaded at ${esc(t)}` : ""}${state.refreshError ? `. <strong>${esc(state.refreshError)}</strong>` : ""}</span><button type="button" id="signout">Sign out</button><button type="button" id="unlink">Change Sheet</button>`
     : "";
   document.getElementById("signout")?.addEventListener("click", () => { signOut(); loadSeq++; state.expired = false; state.status = "signin"; render(); });
   document.getElementById("unlink")?.addEventListener("click", () => { setSheetId(""); loadSeq++; state.status = "setup"; render(); });

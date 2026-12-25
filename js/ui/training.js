@@ -48,7 +48,7 @@ function liftChartOpts(days, name, width) {
   for (let d = 0; d <= span; d += every) xLabels.push({ x: d, label: fmtShortDate(addDays(start, d)) });
   return {
     series, body,
-    chart: { width, height: Math.round(Math.max(180, Math.min(240, width * 0.36))), points, labels, color: "var(--violet)", xLabels,
+    chart: { width, height: Math.round(Math.max(180, Math.min(240, width * 0.36))), points, labels, color: "var(--blue)", xLabels,
       ariaLabel: `${name}: ${body ? "reps" : "top working weight"} per session` },
   };
 }
@@ -58,9 +58,9 @@ function liftChart(days, name) {
   if (!o) return `<p class="empty small">No sets logged for this lift yet.</p>`;
   const first = o.series[0], last = o.series[o.series.length - 1];
   const fmtSet = p => (o.body ? `${p.r} reps` : `${p.w} kg × ${p.r}`);
-  return `<p class="sub">${esc(o.body ? "Bodyweight · reps per session" : "Top working weight per session (kg) · label = reps at that weight")}</p>
+  return `<p class="sub">${esc(o.body ? "Bodyweight: reps per session" : "Top working weight per session in kg, labelled with the reps at that weight")}</p>
 <div class="chart-wrap">${lineChartSVG(o.chart)}</div>
-<p class="sub">${esc(`${o.series.length} session${o.series.length === 1 ? "" : "s"} · first ${fmtShortDate(first.date)}: ${fmtSet(first)} · latest ${fmtShortDate(last.date)}: ${fmtSet(last)}`)}</p>`;
+<p class="sub">${esc(`${o.series.length} session${o.series.length === 1 ? "" : "s"}. First, ${fmtShortDate(first.date)}: ${fmtSet(first)}. Latest, ${fmtShortDate(last.date)}: ${fmtSet(last)}.`)}</p>`;
 }
 
 function recentSets(days, name) {
@@ -80,9 +80,9 @@ function week(state) {
     const done = !!(d && d.session && d.session !== "Rest" && (d.workout || []).length);
     if (done) count++;
     const cls = done ? "done" : date < today ? "missed" : date === today ? "today" : "";
-    return `<li class="slot ${cls}"><span class="sub">${dow}</span><strong>${esc(done ? d.session : date < today ? "–" : "·")}</strong></li>`;
+    return `<li class="slot ${cls}"><span class="sub">${dow}</span><strong>${esc(done ? d.session : date < today ? "Off" : date === today ? "Today" : "")}</strong></li>`;
   });
-  return `<section class="card tint violet"><div class="label"><span class="tile">${ICONS.barbell}</span>This week · ${count} of ${esc(String(t.sessionsPerWeek))}</div>
+  return `<section class="card"><div class="label">${esc(`This week: ${count} of ${t.sessionsPerWeek} sessions`)}</div>
 <ol class="slots">${slots.join("")}</ol><p class="next">Next: <strong>${esc(nextSession(state.days))}</strong></p></section>`;
 }
 

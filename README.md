@@ -2,6 +2,8 @@
 
 A personal fitness dashboard: weekly average weight, calories, protein and steps against targets, lift progress per exercise, and a dated history of workouts with animated exercise figures. It reads a private Google Sheet live after Google sign-in.
 
+`progress/` is the one public page: weekly average weight and lift numbers from `progress/progress.json`, which is rebuilt from the Sheet with `tools/progress.mjs` and holds no food, feedback, grades, steps or daily weights.
+
 **No fitness data lives in this repo.** The page asks Google for read-only access to Sheets and remembers four things in your browser only: the Sheet's link, your light or dark choice, Google's one-hour access token, and Google's id for your account. Signing out clears the last two.
 
 ## The Sheet ("Fitness log")

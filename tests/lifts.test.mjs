@@ -53,3 +53,9 @@ test("reps-only exercises (pull-ups written 3, 4, 3) count as bodyweight sets", 
   assert.deepEqual(liftSeries(days, "Pull-up"), [{ date: "2026-12-01", w: 0, r: 3 }, { date: "2026-12-08", w: 0, r: 4 }]);
   assert.equal(compareToLast(days[1], pu, days), "up");
 });
+
+import { compareWithLast } from "../js/lib/lifts.js";
+test("the comparison names the session it compared with", () => {
+  assert.deepEqual(compareWithLast(pullB22, pullB22.workout[0], [pullB8, pullB22]), { result: "up", date: "2026-12-08" });
+  assert.equal(compareWithLast(pullB22, pullB22.workout[2], [pullB8, pullB22]), null);
+});

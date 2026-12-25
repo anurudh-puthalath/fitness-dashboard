@@ -1,20 +1,37 @@
+/* Card stock: cream paper, blue-black ink, pear for the one main thing, mint for progress,
+   coral for protein and warnings, blue for links. Light and dark. */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#F2F5F4,#0D1011);
-  --card:light-dark(#FFFFFF,#171A1C);
-  --ink:light-dark(#15201C,#ECEFEE);
-  --sub:light-dark(#5B6663,#9BA4A2);
-  --line:light-dark(#E2E7E6,#272C2E);
-  --teal-bg:light-dark(#E1F5EE,#04342C);--teal:light-dark(#0F6E56,#5DCAA5);--teal-ring:light-dark(#9FE1CB,#085041);--teal-ink:light-dark(#085041,#E1F5EE);
-  --amber-bg:light-dark(#FAEEDA,#412402);--amber:light-dark(#854F0B,#EF9F27);--amber-ring:light-dark(#FAC775,#633806);--amber-ink:light-dark(#633806,#FAEEDA);
-  --coral-bg:light-dark(#FAECE7,#4A1B0C);--coral:light-dark(#993C1D,#F0997B);--coral-ring:light-dark(#F5C4B3,#712B13);--coral-ink:light-dark(#712B13,#FAECE7);
-  --green-bg:light-dark(#EAF3DE,#173404);--green:light-dark(#3B6D11,#97C459);--green-ring:light-dark(#C0DD97,#27500A);--green-ink:light-dark(#27500A,#EAF3DE);
-  --violet-bg:light-dark(#EEEDFE,#26215C);--violet:light-dark(#534AB7,#AFA9EC);--violet-ring:light-dark(#CECBF6,#3C3489);--violet-ink:light-dark(#3C3489,#EEEDFE);
-  --up:light-dark(#2E7D32,#7FCB83);--down:light-dark(#C62828,#F08C8C);--same:var(--sub);
-  --sky:light-dark(#CFEFE3,#06261F);--hill1:light-dark(#9FE1CB,#0A4A3B);--hill2:light-dark(#5DCAA5,#0F6E56);--hill3:light-dark(#1D9E75,#0B5A46);--sun:light-dark(#FAC775,#F4F1E6);
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:18px;
+  --paper:light-dark(#F9F4E6,#17150F);
+  --paper-2:light-dark(#F3ECD8,#1F1C15);
+  --paper-3:light-dark(#EBE2C8,#2A261D);
+  --card:light-dark(#FDFBF4,#232019);
+  --ink:light-dark(#1B2230,#F4EDDC);
+  --ink-2:light-dark(#2A3242,#E2D9C4);
+  --muted:light-dark(#5A6170,#B5AB93);
+  --rule:light-dark(#E6DDC6,#383227);
+  --edge:light-dark(#D6C9A3,#0C0B08);
+  --shadow:light-dark(rgba(27,34,48,.22),rgba(0,0,0,.55));
+  --pear:#EFD247;--pear-deep:light-dark(#C9A52A,#9C8019);--pear-ink:#1B2230;--on-pear-card:#FDFBF4;--on-pear-muted:#5A6170;
+  --blue:light-dark(#2B5FBF,#94B6F2);--blue-bg:light-dark(#DDE7F8,#1C2740);--blue-ink:light-dark(#1E3F80,#D3DFF7);
+  --coral:light-dark(#C2452F,#F28C7C);--coral-bg:light-dark(#FFDAD3,#3E231E);--coral-ink:light-dark(#7A2A1F,#FFCDC4);--coral-edge:light-dark(#F0B2A6,#0C0B08);
+  --mint:light-dark(#2F9A5E,#73D29C);--mint-bg:light-dark(#D3F0DE,#173426);--mint-ink:light-dark(#1D5A38,#C2EBD2);--mint-edge:light-dark(#8FD2AB,#0C0B08);
+
+  /* Roles the screens use: weight is the pear field, calories plain card, protein coral,
+     steps mint, sessions and figures blue. */
+  --teal-bg:var(--pear);--teal:var(--pear-ink);--teal-ring:var(--pear-deep);--teal-ink:var(--pear-ink);
+  --amber-bg:var(--card);--amber:var(--pear-deep);--amber-ring:var(--paper-3);--amber-ink:var(--ink);
+  --coral-ring:var(--coral-edge);
+  --green-bg:var(--mint-bg);--green:var(--mint);--green-ring:var(--mint-edge);--green-ink:var(--mint-ink);
+  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#B9CCEE,#2C3B5C);--violet-ink:var(--blue-ink);
+  --up:var(--mint);--down:var(--coral);--same:var(--muted);--sub:var(--muted);--line:var(--rule);--bg:var(--paper);
+
+  --display:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+  --sans:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:var(--display);
+  --r:24px;--r-stock:16px;
+  --ease-snap:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .44 0 0 0 0 .3 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}

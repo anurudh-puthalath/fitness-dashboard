@@ -1,0 +1,5 @@
+.progress{max-width:980px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:18px}
+.progress .lifts select{margin-top:8px;background:var(--paper)}
+.progress .lifts label{display:block;margin-top:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.progress footer{font-size:13px;color:var(--muted);text-align:center}
+@media (min-width:900px){.progress{padding-top:40px}}

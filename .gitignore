@@ -6,3 +6,4 @@ preview*/
 # Tool output can hold a whole day or the whole Sheet: only these JSON files belong in the repo.
 *.json
 !package.json
+!progress/progress.json

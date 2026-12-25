@@ -1,9 +1,11 @@
 // Home: banner, weekly weight, today's four cards, last three days.
 import { todayIST, weekStart, addDays, daysBetween, weekday } from "../lib/dates.js";
 import { weekWeight, weekChange, dayTotals, latestKg } from "../lib/metrics.js";
-import { renderBanner } from "./banner.js";
+import { helloHTML } from "./banner.js";
+import { weekStrip } from "../lib/week.js";
+import { nextSession } from "../lib/rotation.js";
 import { lineChartSVG } from "./charts.js";
-import { esc, fmtInt, fmtDelta, fmtShortDate, fmtDay, fmtGrade } from "./format.js";
+import { esc, fmtInt, fmtShortDate, fmtDay, fmtGrade } from "./format.js";
 import { ICONS } from "./icons.js";
 import { waistCard } from "./waist.js";
 
@@ -25,10 +27,20 @@ function weightWeek(days, today) {
   return null;
 }
 
+function since(state, wk) {
+  const start = state.settings.cutStart;
+  if (!start || wk <= weekStart(start)) return "";
+  const first = weekWeight(state.days, weekStart(start));
+  const now = weekWeight(state.days, wk);
+  if (!first.count || !now.count) return "";
+  const d = now.avg - first.avg;
+  return Math.abs(d) < 0.005 ? "Same as when the cut began" : `${d < 0 ? "Down" : "Up"} ${Math.abs(d).toFixed(2)} kg since the cut began`;
+}
+
 function weightCard(state, today) {
   const wk = weightWeek(state.days, today);
   if (!wk) {
-    return `<section class="card tint teal weight"><div class="label"><span class="tile">${ICONS.scale}</span>Weight</div><p class="big num">Not logged</p></section>`;
+    return `<section class="card tint teal weight"><div class="label">Weight</div><p class="big num">Not logged</p></section>`;
   }
   const w = weekWeight(state.days, wk);
   const ch = weekChange(state.days, wk);
@@ -46,53 +58,76 @@ function weightCard(state, today) {
   const xLabels = [];
   for (let i = 0; i < span; i += step) xLabels.push({ x: i + 3 / 7, label: fmtShortDate(addDays(start, i * 7)) });
   const methods = new Set(withData.flatMap(k => weekWeight(state.days, k).readings.map(r => state.byDate.get(r.date)?.weight?.method)));
-  const methodLabel = methods.size === 1 && methods.has("morning-home") ? "morning readings at home" : methods.size > 1 ? "mixed readings (gym and home)" : "post-workout readings at the gym";
-  const delta = ch == null ? "" : `<span class="delta ${ch < 0 ? "good" : ch > 0 ? "bad" : ""}">${esc(fmtDelta(ch))} kg vs last week</span>`;
-  // Drawn at the card's real width once it is on the page, so labels stay 11 px.
-  state.view.weightChart = { points, dots, color: "var(--teal)", xLabels, yFmt: v => v.toFixed(1), ariaLabel: `Weekly average weight, ${points.length} weeks` };
+  const methodLabel = methods.size === 1 && methods.has("morning-home") ? "morning readings at home" : methods.size > 1 ? "readings at the gym and at home" : "post-workout readings at the gym";
+  const delta = ch == null ? "" : Math.abs(ch) < 0.005 ? `<span class="delta">Same as last week</span>`
+    : `<span class="delta">${esc(Math.abs(ch).toFixed(2))} kg ${ch < 0 ? "lighter" : "heavier"}</span> <span>than last week</span>`;
+  // Drawn at the sheet's real width once it is on the page, so labels stay 12 px.
+  state.view.weightChart = { points, dots, color: "var(--pear-ink)", xLabels, yFmt: v => v.toFixed(1), ariaLabel: `Weekly average weight, ${points.length} weeks` };
   const chart = lineChartSVG({ width: 340, height: 160, ...state.view.weightChart });
+  const sinceLine = since(state, wk);
   return `<section class="card tint teal weight">
-<div class="label"><span class="tile">${ICONS.scale}</span>Weight · ${esc(thisWeek ? "this week" : `week of ${fmtShortDate(wk)}`)}</div>
-<div class="weight-head"><p class="big num"><span data-count="${w.avg}" data-dp="2">${w.avg.toFixed(2)}</span><small> kg avg</small></p>${delta}${w.few ? `<span class="chip">few readings (${w.count})</span>` : ""}</div>
+<div class="label">${esc(thisWeek ? "Weight, average this week" : `Weight, average for the week of ${fmtShortDate(wk)}`)}</div>
+<div class="weight-head"><p class="big num"><span data-count="${w.avg}" data-dp="2">${w.avg.toFixed(2)}</span><small> kg</small></p>${w.few ? `<span class="chip">${esc(`${w.count} reading${w.count === 1 ? "" : "s"} so far`)}</span>` : ""}</div>
+${delta ? `<p class="sub" style="opacity:1;margin-top:4px">${delta}</p>` : ""}
 <div class="chart-wrap">${chart}</div>
-<p class="sub">Line: weekly average. Dots: ${esc(methodLabel)}.</p>
+<p class="sub">${esc(`${sinceLine ? `${sinceLine}. ` : ""}The line is the weekly average; dots are ${methodLabel}.`)}</p>
 </section>`;
 }
 
-function stat({ color, icon, title, value, unit, note, pct, chip }) {
+function weekTiles(state, today) {
+  const tiles = weekStrip(state.days, today).map(t => {
+    const label = t.isToday ? "Today" : t.dow;
+    const ses = t.session || "Off";
+    const href = t.state === "done" ? ` href="#day-${esc(t.date)}"` : "";
+    const inner = `<span class="dow">${esc(label)}</span><span class="ses">${esc(ses)}</span>`;
+    const desc = { done: "done", today: "today", planned: "planned", rest: "rest", off: "no session" }[t.state];
+    const aria = `aria-label="${esc(`${fmtDay(t.date)}: ${ses}, ${desc}`)}"`;
+    return `<li>${href ? `<a class="wk ${t.state}"${href} ${aria}>${inner}</a>` : `<span class="wk ${t.state}" role="img" ${aria}>${inner}</span>`}</li>`;
+  }).join("");
+  return `<ol class="week" aria-label="This week">${tiles}</ol>`;
+}
+
+function stat({ color, title, value, unit, note, pct, chip, cls = "" }) {
   const val = value == null
     ? `<p class="big num muted">Not logged</p>`
     : `<p class="big num"><span data-count="${Number(value)}">${fmtInt(value)}</span>${unit ? `<small> ${esc(unit)}</small>` : ""}</p>`;
   const bar = value == null || pct == null ? "" : `<div class="bar"><i style="--w:${Math.max(0, Math.min(100, pct)).toFixed(0)}%"></i></div>`;
-  return `<section class="card tint ${color} stat"><div class="label"><span class="tile">${icon}</span>${esc(title)}</div>${val}${chip ? `<span class="chip">${esc(chip)}</span>` : ""}<p class="note">${esc(note)}</p>${bar}</section>`;
+  return `<section class="card ${color ? `tint ${color}` : "amber"} stat ${cls}"><div class="label">${esc(title)}</div>${val}${chip ? `<span class="chip">${esc(chip)}</span>` : ""}<p class="note">${esc(note)}</p>${bar}</section>`;
 }
+
+const gradeText = f => [f.diet, f.training, f.steps].filter(Boolean).map(fmtGrade).join(" ");
 
 function todayCards(state, today) {
   const t = state.settings.targets;
   const focus = state.byDate.get(today) || [...state.days].reverse().find(d => d.date <= today) || null;
-  const heading = !focus ? "Today" : focus.date === today ? "Today" : fmtDay(focus.date);
+  const when = !focus || focus.date === today ? "Today" : focus.date === addDays(today, -1) ? "Yesterday" : fmtDay(focus.date);
+  const heading = focus && isSession(focus) ? `${when}, ${focus.session}` : when;
   const tot = focus ? dayTotals(focus, ctxFor(state, focus.date)) : { kcal: null, protein: null, burn: null, balance: null };
   let kcalNote = "";
   if (tot.kcal != null) {
-    if (focus.foodPartial) kcalNote = "est. · food partly logged, no balance";
-    else if (tot.balance != null) kcalNote = `est. · burn ~${fmtInt(tot.burn)} · ${tot.balance <= 0 ? `${fmtInt(-tot.balance)} deficit` : `${fmtInt(tot.balance)} surplus`}`;
-    else kcalNote = "est. · burn needs a weight";
+    if (focus.foodPartial) kcalNote = "Food partly logged, so no balance";
+    else if (tot.balance != null) kcalNote = tot.balance <= 0 ? `${fmtInt(-tot.balance)} under a ${fmtInt(tot.burn)} burn` : `${fmtInt(tot.balance)} over a ${fmtInt(tot.burn)} burn`;
+    else kcalNote = "The burn needs a weigh-in";
   }
-  const wk = weekStart(today);
-  const sessions = state.days.filter(d => d.date >= wk && d.date <= addDays(wk, 5) && isSession(d)).length;
+  const grades = focus && focus.feedback ? gradeText(focus.feedback) : "";
   const cards = [
-    stat({ color: "amber", icon: ICONS.flame, title: "Calories", value: tot.kcal, unit: "kcal", note: kcalNote,
-      pct: tot.burn ? (tot.kcal / tot.burn) * 100 : null }),
-    stat({ color: "coral", icon: ICONS.egg, title: "Protein", value: tot.protein, unit: "g",
-      note: tot.protein == null ? "" : `est. · target ${t.proteinMin}–${t.proteinMax} g`, pct: tot.protein == null ? null : (tot.protein / t.proteinMin) * 100,
+    stat({ title: "Eaten", value: tot.kcal, unit: "kcal", note: kcalNote, pct: tot.burn ? (tot.kcal / tot.burn) * 100 : null }),
+    stat({ color: "coral", title: "Protein", value: tot.protein, unit: "g",
+      note: tot.protein == null ? "" : `Target ${t.proteinMin} to ${t.proteinMax} g`, pct: tot.protein == null ? null : (tot.protein / t.proteinMin) * 100,
       chip: focus && focus.foodPartial && tot.protein != null ? "partly logged" : "" }),
-    stat({ color: "green", icon: ICONS.walk, title: "Steps", value: focus ? focus.steps : null, unit: "",
-      note: focus && focus.steps != null ? `target ${fmtInt(t.steps)}` : "", pct: focus && focus.steps != null ? (focus.steps / t.steps) * 100 : null,
+    stat({ color: "green", title: "Steps", value: focus ? focus.steps : null, unit: "",
+      note: focus && focus.steps != null ? (focus.steps >= t.steps ? `Past ${fmtInt(t.steps)}` : `Target ${fmtInt(t.steps)}`) : "", pct: focus && focus.steps != null ? (focus.steps / t.steps) * 100 : null,
       chip: focus && focus.stepsPartial ? "watch off part of the day" : "" }),
-    stat({ color: "violet", icon: ICONS.barbell, title: "Sessions this week", value: sessions, unit: `of ${t.sessionsPerWeek}`,
-      note: "Mon–Sat · Sunday is rest", pct: (sessions / t.sessionsPerWeek) * 100 }),
+    `<section class="card amber stat grades"><div class="label">Grades</div>${grades ? `<p class="big num">${esc(grades)}</p><p class="note">Diet, training, steps</p>` : `<p class="big num muted">None yet</p><p class="note">Given with the day’s feedback</p>`}</section>`,
   ];
-  return `<div class="section"><h2>${esc(heading)}</h2><div class="grid2 grid4">${cards.join("")}</div></div>`;
+  const open = focus ? `<a href="#day-${esc(focus.date)}">Open the day</a>` : "";
+  return `<div><div class="side-head"><h2>${esc(heading)}</h2>${open}</div><div class="grid2" style="margin-top:8px">${cards.join("")}</div></div>`;
+}
+
+function lastOfNext(state, today) {
+  const next = nextSession(state.days.filter(d => d.date <= today));
+  const last = [...state.days].reverse().find(d => d.session === next && d.date < today);
+  return last ? `<a class="btn cta" href="#day-${esc(last.date)}">${esc(`See last ${next}, ${fmtShortDate(last.date)}`)}</a>` : "";
 }
 
 function recent(state, today) {
@@ -100,11 +135,11 @@ function recent(state, today) {
   if (!last.length) return "";
   const rows = last.map(d => {
     const tot = dayTotals(d, ctxFor(state, d.date));
-    const grade = d.feedback && (d.feedback.diet || d.feedback.training);
-    const right = [tot.kcal != null ? `${fmtInt(tot.kcal)} kcal est.` : "", grade ? `<span class="pill">${esc(fmtGrade(d.feedback.diet || "–"))}/${esc(fmtGrade(d.feedback.training || "–"))}</span>` : ""].filter(Boolean).join(" ");
-    return `<a class="row-link" href="#day-${esc(d.date)}"><span><strong>${esc(fmtDay(d.date))}</strong> <span class="sub">· ${esc(d.session || "No session")}</span></span><span class="row-right">${right}${ICONS.next}</span></a>`;
+    const line = [d.session || "No session", tot.kcal != null ? `${fmtInt(tot.kcal)} kcal` : ""].filter(Boolean).join(", ");
+    const grades = d.feedback ? gradeText(d.feedback) : "";
+    return `<a class="row-link" href="#day-${esc(d.date)}"><span><strong>${esc(fmtDay(d.date))}</strong><br><span class="sub">${esc(line)}</span></span><span class="row-right">${grades ? `<span class="pill">${esc(grades)}</span>` : ""}${ICONS.next}</span></a>`;
   }).join("");
-  return `<div class="section"><h2>Recent days</h2><div class="list">${rows}</div><p class="more"><a href="#history">All days</a></p></div>`;
+  return `<div><div class="list">${rows}</div><p class="more"><a href="#history">All days</a></p></div>`;
 }
 
 function countUp(root) {
@@ -131,13 +166,12 @@ function fitChart(el, state) {
 
 export function renderHome(el, state) {
   const today = todayIST(state.now);
-  const banner = document.createElement("div");
-  renderBanner(banner, state.now, state.settings, state.days);
   const body = document.createElement("div");
-  body.className = "home-body";
+  body.className = "home home-body";
   const waist = waistCard(state);
-  body.innerHTML = `<div class="section${waist ? " withwaist" : ""}">${weightCard(state, today)}${waist}</div>${todayCards(state, today)}${recent(state, today)}`;
-  el.append(banner, body);
+  body.innerHTML = `<div class="home-main">${helloHTML(state.now, state.settings)}${weekTiles(state, today)}<div class="${waist ? "withwaist" : ""}">${weightCard(state, today)}${waist}</div></div>
+<div class="home-side">${todayCards(state, today)}${lastOfNext(state, today)}${recent(state, today)}</div>`;
+  el.append(body);
   fitChart(el, state);
   if (!state.view.homeResize) {
     let t;
@@ -147,6 +181,6 @@ export function renderHome(el, state) {
   const first = !state.view.homeShown;
   state.view.homeShown = true;
   // Count-up and bar fill play once per visit, not on every data update.
-  if (!first) el.querySelectorAll(".home-body").forEach(n => n.classList.add("still"));
+  if (!first) body.classList.add("still");
   else if (!reduceMotion()) countUp(body);
 }
