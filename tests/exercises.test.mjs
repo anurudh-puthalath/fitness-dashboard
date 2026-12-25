@@ -5,7 +5,7 @@ import { CATALOGUE, canonicalName, lookup, isPlanExercise } from "../js/lib/exer
 test("aliases resolve to standard names", () => {
   assert.equal(canonicalName("BB press"), "Flat bench press (big bar)");
   assert.equal(canonicalName("Chest press"), "Flat bench press (big bar)");
-  assert.equal(canonicalName("lat pulldown default"), "Lat pulldown");
+  assert.equal(canonicalName("lat pulldown default"), "Lat pulldown machine"); // the pin-loaded machine (he said so on 26 Dec)
   assert.equal(canonicalName("Lat pulldown m"), "Lat pulldown machine");
   assert.equal(canonicalName("Hammer TW"), "Hammer rope curl");
   assert.equal(canonicalName("Machine pull back"), "Machine curl");
@@ -74,4 +74,10 @@ test("\"Decline cable\" (24 Dec) is the decline cable press", () => {
 test("25 Dec's \"Single arm\" and \"Machine forearms curl\" are the Pull A row and wrist curl", () => {
   assert.equal(lookup("Single arm").name, "Single-arm machine row");
   assert.equal(lookup("Machine forearms curl").name, "DB wrist curl");
+});
+
+test("\"Lat pulldown default\" is the pin-loaded lat machine; plain \"Lat pulldown\" is the plate-loaded one", () => {
+  assert.equal(lookup("Lat pulldown default").name, "Lat pulldown machine");
+  assert.equal(lookup("Lat machine").name, "Lat pulldown machine");
+  assert.equal(lookup("Lat pulldown").name, "Lat pulldown");
 });
