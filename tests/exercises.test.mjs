@@ -1,0 +1,72 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { CATALOGUE, canonicalName, lookup, isPlanExercise } from "../js/lib/exercises.js";
+
+test("aliases resolve to standard names", () => {
+  assert.equal(canonicalName("BB press"), "Flat bench press (big bar)");
+  assert.equal(canonicalName("Chest press"), "Flat bench press (big bar)");
+  assert.equal(canonicalName("lat pulldown default"), "Lat pulldown");
+  assert.equal(canonicalName("Lat pulldown m"), "Lat pulldown machine");
+  assert.equal(canonicalName("Hammer TW"), "Hammer rope curl");
+  assert.equal(canonicalName("Machine pull back"), "Machine curl");
+  assert.equal(canonicalName("Forearms back"), "Behind-the-back barbell wrist curl");
+  assert.equal(canonicalName("Face away machine"), "Face-away cable curl");
+  assert.equal(canonicalName("Push down machine"), "Cable pushdown");
+  assert.equal(canonicalName("Tricep push away"), "Overhead rope triceps extension");
+});
+
+test("matching ignores case, checkbox prefixes, parentheses and trailing weights", () => {
+  assert.equal(canonicalName("- [ ] Peck deck"), "Pec deck");
+  assert.equal(canonicalName("Russian with ball 2.5"), "Russian twists");
+  assert.equal(canonicalName("Russian decline 5kg"), "Russian twists");
+  assert.equal(canonicalName("Ab extension (vertical knee up)"), "Vertical knee raise");
+  assert.equal(canonicalName("Adv Incline Leg raise (5)"), "Incline leg raise");
+  assert.equal(canonicalName("  squats "), "Back squat");
+});
+
+test("unknown names are kept as written", () => {
+  assert.equal(canonicalName("Zercher squat"), "Zercher squat");
+  assert.equal(lookup("Zercher squat"), null);
+});
+
+test("catalogue has 39 plan exercises, each with a figure", () => {
+  assert.equal(CATALOGUE.filter(e => e.session.length).length, 39);
+  assert.ok(CATALOGUE.every(e => !e.session.length || e.figure));
+  assert.equal(isPlanExercise("Back squat"), true);
+  assert.equal(isPlanExercise("Front raise"), false);
+});
+
+test("no alias or name appears in two entries", () => {
+  const norm = s => s.toLowerCase();
+  const all = CATALOGUE.flatMap(e => [e.name, ...e.aliases].map(norm));
+  assert.equal(new Set(all).size, all.length);
+});
+
+test("names found in the November and December logs", () => {
+  assert.equal(canonicalName("Incline Cable"), "Incline cable press");
+  assert.equal(canonicalName("Overhead DB triceps"), "Overhead DB triceps extension");
+  assert.equal(canonicalName("Peck fly machine"), "Pec deck");
+  assert.equal(canonicalName("DB shoulder"), "DB shoulder press");
+});
+
+test("hyphens between words don't matter", () => {
+  assert.equal(canonicalName("Single arm cable pushdown"), "Single-arm cable pushdown");
+  assert.equal(canonicalName("Face away cable curl"), "Face-away cable curl");
+  assert.equal(canonicalName("pull up"), "Pull-up");
+});
+
+test("leg curls are machines (no ankle strap): Nov–Dec single-leg machine is the plan lift, October's machine stays its own", () => {
+  for (const raw of ["Leg curl", "Leg curl single", "Cable leg curl"]) assert.equal(lookup(raw).name, "Single-leg curl machine");
+  assert.ok(isPlanExercise("Leg curl"));
+  assert.equal(lookup("Leg curl machine").name, "Leg curl machine");
+  assert.equal(lookup("Leg curl").figure, "single-leg-curl-machine");
+});
+
+test("today's single-arm cable kickback is a known history lift, not a new name", () => {
+  for (const raw of ["Kickback", "Cable kickback", "Single arm kickback", "Tricep kickback", "Single arm cable kickback"]) assert.equal(lookup(raw).name, "Single-arm cable kickback");
+  assert.equal(isPlanExercise("Kickback"), false);
+});
+
+test("\"Decline cable\" (24 Dec) is the decline cable press", () => {
+  assert.equal(lookup("Decline cable").name, "Decline cable press");
+});
