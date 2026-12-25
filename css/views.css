@@ -232,3 +232,33 @@ a.wk.done:active{translate:0 3px;box-shadow:0 1px 0 0 var(--mint-edge)}
 .sky .star{animation:twinkle 2.2s ease-in-out infinite alternate}.sky .star.s2{animation-delay:-.8s}.sky .star.s3{animation-delay:-1.5s}
 .tab[aria-current=page]{animation:pillIn .35s var(--ease-spring)}
 @media (prefers-reduced-motion:reduce){.enter *,.wk,.chart .pulse,.sky *,.tab,.sk{animation:none!important}}
+
+/* ---------- depth: metal, bevels and gloss ---------- */
+body{background:radial-gradient(1100px 620px at 8% -8%,var(--paper-glow),transparent 70%),var(--grain),var(--paper)}
+.card{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),var(--lift)}
+.card:not(.tint),.list,.meals,.ex{background:linear-gradient(180deg,var(--card-top),var(--card) 60%)}
+.list,.meals,.ex{box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),var(--lift)}
+.tint:not(.teal){background:linear-gradient(165deg,color-mix(in srgb,var(--c-bg) 72%,var(--tint-hi) 28%) 0%,var(--c-bg) 55%,color-mix(in srgb,var(--c-bg) 90%,var(--c) 10%) 100%)}
+.tint.teal,.wk.today,.btn,.tab[aria-current=page],.slot.today{background:var(--field-brush),var(--field-metal);color:var(--field-ink)}
+.tint.teal{position:relative;overflow:hidden;box-shadow:var(--bevel-field),0 2px 4px var(--shadow),0 22px 40px -18px color-mix(in srgb,var(--field) 70%,transparent)}
+.tint.teal::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:55%;background:var(--sheen);transform:translateX(0) skewX(-12deg);pointer-events:none;animation:sweep 7s ease-in-out 1.2s infinite}
+@keyframes sweep{0%{transform:translateX(0) skewX(-12deg)}38%,100%{transform:translateX(420%) skewX(-12deg)}}
+.weight .big>span,.dayhead .big{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.weight .big small{color:#C9CFE6}
+.wk.today{box-shadow:var(--bevel-field),0 4px 0 0 var(--field-edge),0 10px 16px -8px var(--shadow)}
+.btn{box-shadow:var(--bevel-field),0 5px 0 0 var(--field-edge),0 14px 22px -10px var(--shadow)}
+.btn:hover{box-shadow:var(--bevel-field),0 7px 0 0 var(--field-edge),0 16px 24px -10px var(--shadow)}
+.btn:active{box-shadow:var(--bevel-field),0 1px 0 0 var(--field-edge)}
+.tab[aria-current=page]{box-shadow:var(--bevel-field),0 3px 8px -2px var(--shadow)}
+.tabs{background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--rule),0 5px 0 0 var(--edge),0 18px 34px -14px var(--shadow)}
+.iconbtn{background:linear-gradient(180deg,var(--card-top),var(--card));box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--rule),0 4px 0 0 var(--edge),0 8px 12px -8px var(--shadow)}
+.wk.done{background:linear-gradient(170deg,color-mix(in srgb,var(--mint-bg) 65%,var(--tint-hi) 35%),var(--mint-bg) 60%);box-shadow:inset 0 1px 0 var(--hi),0 4px 0 0 var(--mint-edge),0 8px 12px -8px var(--shadow)}
+.wk.planned{background:linear-gradient(180deg,var(--card-top),var(--card))}
+.bar i,.hbar i{background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%,rgba(0,0,0,.12))}
+.bar,.hbar{box-shadow:inset 0 1px 2px var(--lo)}
+.setchip,.gtile{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.gtile{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 0 0 var(--field-edge),0 10px 14px -8px rgba(0,0,0,.35)}
+.delta,.weight-head .chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px -2px rgba(0,0,0,.35)}
+.tag{box-shadow:inset 0 1px 0 var(--hi),0 2px 4px -2px var(--shadow)}
+.sky{box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--rule),var(--lift)}
+@media (prefers-reduced-motion:reduce){.tint.teal::after{animation:none;display:none}}

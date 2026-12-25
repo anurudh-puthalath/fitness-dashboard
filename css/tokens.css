@@ -15,6 +15,17 @@
   /* The one rich field: midnight indigo with ivory on it. */
   --field:light-dark(#2E3A6B,#3A4886);--field-edge:light-dark(#1D2650,#232D5E);--field-ink:#F6F1EA;--field-line:rgba(246,241,234,.2);
   --on-field-card:#F6F1EA;--on-field-ink:#1D2650;--on-field-muted:#5D6175;
+  /* Depth: brushed-metal indigo, bevel light from the top left, a soft glow on the paper. */
+  --field-metal:linear-gradient(150deg,#5465AC 0%,#3A4886 18%,#2B3768 52%,#1C2450 100%);
+  --field-brush:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+  --sheen:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 35%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.06) 56%,transparent 70%);
+  --silver:linear-gradient(180deg,#FFFFFF 0%,#E9ECF6 42%,#B9C1DE 58%,#EEF0F8 100%);
+  --bevel-field:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -3px 0 rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.06);
+  --card-top:light-dark(#FFFFFF,#24283B);--tint-hi:light-dark(#FFFFFF,#3A3F5A);
+  --hi:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));
+  --lo:light-dark(rgba(30,34,54,.07),rgba(0,0,0,.4));
+  --paper-glow:light-dark(rgba(255,255,255,.9),rgba(90,105,180,.14));
+  --lift:0 1px 2px var(--shadow),0 10px 18px -12px var(--shadow),0 26px 40px -28px var(--shadow);
   --blue:light-dark(#3B4FA0,#9DB0EE);--blue-bg:light-dark(#E1E6F5,#1D2442);--blue-ink:light-dark(#2A3A7A,#D6DEF7);
   /* Peach for protein and warnings, lavender for progress and done. */
   --coral:light-dark(#9E5030,#F0A585);--coral-bg:light-dark(#F8E0D3,#3B2721);--coral-ink:light-dark(#7A3B20,#F8D8C8);--coral-edge:light-dark(#E8C1AD,#08090F);
@@ -41,4 +52,7 @@
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+/* Gradients can't go through light-dark(): the dark metal is set here. */
+:root[data-theme=dark]{--field-metal:linear-gradient(150deg,#6676C2 0%,#4656A0 22%,#34428A 55%,#222C62 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--field-metal:linear-gradient(150deg,#6676C2 0%,#4656A0 22%,#34428A 55%,#222C62 100%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
