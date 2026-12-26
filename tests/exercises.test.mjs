@@ -81,3 +81,8 @@ test("\"Lat pulldown default\" is the pin-loaded lat machine; plain \"Lat pulldo
   assert.equal(lookup("Lat machine").name, "Lat pulldown machine");
   assert.equal(lookup("Lat pulldown").name, "Lat pulldown");
 });
+
+test("26 Dec's \"Leg curl together\" is the two-legged leg curl machine, not the plan's single-leg curl", () => {
+  assert.equal(lookup("Leg curl together").name, "Leg curl machine");
+  assert.equal(lookup("Leg curl").name, "Single-leg curl machine");
+});
