@@ -1,7 +1,7 @@
 // Home: banner, weekly weight, today's four cards, last three days.
 import { todayIST, weekStart, addDays, daysBetween, weekday } from "../lib/dates.js";
 import { weekWeight, weekChange, dayTotals, latestKg } from "../lib/metrics.js";
-import { helloHTML } from "./banner.js";
+import { heroHTML } from "./banner.js";
 import { weekStrip } from "../lib/week.js";
 import { nextSession } from "../lib/rotation.js";
 import { lineChartSVG } from "./charts.js";
@@ -169,7 +169,16 @@ export function renderHome(el, state) {
   const body = document.createElement("div");
   body.className = "home home-body";
   const waist = waistCard(state);
-  body.innerHTML = `<div class="home-main">${helloHTML(state.now, state.settings)}${weekTiles(state, today)}<div class="${waist ? "withwaist" : ""}">${weightCard(state, today)}${waist}</div></div>
+  const hero = document.getElementById("hero");
+  if (hero) {
+    const h = heroHTML(state.now, state.settings, weekTiles(state, today));
+    hero.className = h.cls;
+    hero.classList.toggle("rise", el.classList.contains("enter"));
+    hero.innerHTML = h.html;
+    hero.hidden = false;
+    document.body.classList.add("has-hero");
+  }
+  body.innerHTML = `<div class="home-main"><div class="${waist ? "withwaist" : ""}">${weightCard(state, today)}${waist}</div></div>
 <div class="home-side">${todayCards(state, today)}${lastOfNext(state, today)}${recent(state, today)}</div>`;
   el.append(body);
   fitChart(el, state);

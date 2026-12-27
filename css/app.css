@@ -10,8 +10,10 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;line-height:1.15;le
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* frame */
-.app{min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 4px;max-width:1240px;width:100%;margin:0 auto}
+.app{position:relative;z-index:1;min-height:100dvh;padding-top:72px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.has-hero .app{padding-top:0;min-height:0}
+/* The top bar floats over the hero on Home and over the page elsewhere. */
+.top{position:absolute;inset:0 0 auto 0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 4px;max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;font:600 21px/1 var(--display);letter-spacing:-.02em}
 .brand svg{width:30px;height:30px}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-stock);background:var(--card);box-shadow:inset 0 0 0 1px var(--rule),0 4px 0 0 var(--edge);cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;transition:translate 120ms var(--ease-snap),box-shadow 120ms var(--ease-snap)}
@@ -25,8 +27,9 @@ main{max-width:1240px;margin:0 auto;padding:8px 16px 24px}
 .tab:hover{background:var(--paper-2)}
 .tab[aria-current=page]{background:var(--ink);color:var(--paper)}
 @media (min-width:900px){
-  .app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;padding-bottom:0;max-width:1320px;margin:0 auto}
-  .top{grid-column:1/-1;max-width:none;padding:18px 24px 8px}
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr);align-content:start;padding-top:84px;padding-bottom:0;max-width:1320px;margin:0 auto}
+  .has-hero .app{padding-top:0}
+  .top{max-width:1320px;padding:18px 24px 8px}
   .tabs{position:sticky;top:16px;inset:auto;align-self:start;display:flex;flex-direction:column;gap:6px;margin:12px 0 0 24px;padding:8px}
   .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:16px}
   main{width:100%;max-width:none;padding:12px 24px 32px 28px}

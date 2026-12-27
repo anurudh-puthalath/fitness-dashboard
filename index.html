@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/views.css">
 </head>
 <body>
-<div class="app">
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
   <header class="top">
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="var(--field)"/><path d="M8 20l5-5 4 4 7-8" fill="none" stroke="var(--field-ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -32,6 +32,8 @@
       <button class="iconbtn" id="theme" type="button" aria-label="Theme: follow system"></button>
     </div>
   </header>
+<section id="hero" class="hero" hidden></section>
+<div class="app">
   <nav class="tabs" aria-label="Sections">
     <a class="tab" href="#home" data-tab="home"><span data-icon="home"></span>Home</a>
     <a class="tab" href="#food" data-tab="food"><span data-icon="food"></span>Food</a>

@@ -55,6 +55,7 @@ async function render(reason = "nav") {
     const mod = await import(path);
     if (token !== renderToken) return;
     state.now = new Date();
+    if (route.name !== "home") hideHero();
     viewEl.innerHTML = "";
     viewEl.classList.toggle("enter", reason !== "data");
     await mod[fn](viewEl, state, route.arg);
@@ -149,7 +150,15 @@ async function startSignIn(btn, { quiet = false, selectAccount = false } = {}) {
   }
 }
 
+// Only Home has the full-bleed hero; every other screen starts under the top bar.
+function hideHero() {
+  const hero = document.getElementById("hero");
+  if (hero) { hero.hidden = true; hero.innerHTML = ""; }
+  document.body.classList.remove("has-hero");
+}
+
 function gate() {
+  hideHero();
   if (state.status === "setup" || state.status === "signin") preloadGoogle();
   const msg = {
     loading: `<div class="skel" role="status" aria-label="Loading your days"><div class="sk sk-h"></div><div class="sk sk-strip"></div><div class="sk sk-big"></div><div class="sk sk-row"></div></div>`,

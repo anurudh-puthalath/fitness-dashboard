@@ -273,3 +273,77 @@ svg.chart.tippable:focus-visible{outline-offset:4px}
 .tipbox.on{opacity:1;scale:1}
 .tipbox .tt{font-size:12px;color:var(--muted);font-weight:700}
 .tipbox .tv{font:600 16px/1.2 var(--display);font-variant-numeric:tabular-nums}
+
+/* ---------- ambient light ---------- */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;animation:glow-drift 42s ease-in-out infinite alternate}
+.ambient i:nth-child(1){left:-30vmax;top:-10vmax;background:radial-gradient(closest-side,var(--amb-a),transparent)}
+.ambient i:nth-child(2){right:-32vmax;top:30vh;background:radial-gradient(closest-side,var(--amb-b),transparent);animation-duration:52s;animation-delay:-14s}
+.ambient i:nth-child(3){left:10vmax;bottom:-45vmax;background:radial-gradient(closest-side,var(--amb-c),transparent);animation-duration:47s;animation-delay:-26s}
+@keyframes glow-drift{0%{translate:0 0;scale:1}50%{translate:6vmax 4vmax;scale:1.08}100%{translate:-4vmax 7vmax;scale:.96}}
+body{background:var(--grain),var(--paper)}
+
+/* ---------- full-bleed hero ---------- */
+.hero{position:relative;z-index:1;overflow:hidden;padding:78px 0 34px;min-height:420px;display:flex;align-items:flex-end;color:var(--hero-ink)}
+.hero[hidden]{display:none}
+.hero.tod-morning{background:var(--sky-dawn);--hero-ink:var(--hero-ink-dark)}
+.hero.tod-afternoon{background:var(--sky-day);--hero-ink:var(--hero-ink-dark)}
+.hero.tod-evening{background:var(--sky-dusk);--hero-ink:var(--hero-ink-light)}
+.hero.tod-night{background:var(--sky-dark);--hero-ink:var(--hero-ink-light)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(to bottom,transparent,var(--paper));pointer-events:none;z-index:1}
+.hero-scene{position:absolute;inset:0}
+.hero-scene svg{display:block;width:100%;height:100%}
+.hero .hill1{fill:var(--hill-1)}.hero .hill2{fill:var(--hill-2);opacity:.85}.hero .hill3{fill:var(--hill-3);opacity:.6}
+.hero .sun-disc{fill:#FFE3C4}
+.hero .sun-glow{fill:rgba(255,214,170,.35);filter:blur(30px)}
+.hero .rays path{stroke:rgba(255,226,196,.7);stroke-width:5;stroke-linecap:round}
+.tod-evening .sun-disc{fill:#FFC7A4}.tod-evening .sun-glow{fill:rgba(255,170,130,.45)}
+.hero .cloud ellipse{fill:rgba(255,255,255,.75)}
+.tod-evening .cloud ellipse{fill:rgba(255,220,210,.45)}
+.hero .moon circle{fill:#F6F1EA}.hero .moon .moon-cut{fill:#1A2250}.hero .moon .moon-glow{fill:rgba(200,210,255,.18);filter:blur(24px)}
+.hero .star{fill:#F6F1EA}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:0 16px;display:grid;gap:16px}
+.hero-text h1{font-size:34px;line-height:1.05;letter-spacing:-.025em;text-shadow:0 1px 18px color-mix(in srgb,var(--paper) 35%,transparent)}
+.tod-evening .hero-text h1,.tod-night .hero-text h1{text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero-text p{margin:6px 0 0;font-size:17px;font-weight:700;opacity:.85}
+.hero-glass{padding:12px 10px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--glass-edge),0 18px 40px -18px rgba(20,24,60,.45)}
+.hero-glass .week{padding:0}
+.hero-glass .wk.planned,.hero-glass .wk.off,.hero-glass .wk.rest{background:color-mix(in srgb,var(--card) 55%,transparent);box-shadow:inset 0 0 0 1px var(--glass-edge)}
+.has-hero .top .brand{color:var(--hero-ink-dark)}
+.has-hero .top .iconbtn{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--glass-edge),0 6px 14px -8px rgba(20,24,60,.45)}
+body:has(.hero.tod-evening:not([hidden])) .top .brand,body:has(.hero.tod-night:not([hidden])) .top .brand{color:var(--hero-ink-light)}
+.has-hero main{padding-top:0}
+@media (min-width:900px){
+  .hero{min-height:440px;padding:96px 0 40px}
+  .hero-inner{max-width:1320px;padding:0 24px;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:end;gap:28px}
+  .hero-text h1{font-size:56px}
+  .hero-text p{font-size:19px}
+}
+.hero .rays{transform-box:fill-box;transform-origin:center;animation:spin 90s linear infinite}
+.hero .sun-glow{animation:breathe-glow 6s ease-in-out infinite alternate}
+@keyframes breathe-glow{from{opacity:.7}to{opacity:1}}
+.hero .cloud{animation:drift-wide 60s ease-in-out infinite alternate}.hero .cloud.c2{animation-duration:75s;animation-delay:-20s}.hero .cloud.c3{animation-duration:90s;animation-delay:-40s}
+@keyframes drift-wide{from{translate:-40px 0}to{translate:120px 0}}
+.hero .hill3{animation:sway 24s ease-in-out infinite alternate}
+@keyframes sway{from{translate:-10px 0}to{translate:10px 0}}
+.hero .star{animation:twinkle 2.6s ease-in-out infinite alternate}.hero .star.s1{animation-delay:-.9s}.hero .star.s2{animation-delay:-1.7s}
+.hero .moon{animation:bob 6s ease-in-out infinite alternate}
+.hero.rise .hero-inner{animation:rise .6s var(--ease-snap) both}
+
+/* ---------- layered glass ---------- */
+.card:not(.tint),.list,.meals,.ex,.gate{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--glass-edge),var(--lift)}
+.tint:not(.teal){background:color-mix(in srgb,var(--c-bg) 72%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px color-mix(in srgb,var(--glass-edge) 60%,transparent),var(--lift)}
+.tabs{background:var(--glass-strong)}
+.setchip{background-color:color-mix(in srgb,var(--paper-2) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.ambient i,.hero *{animation:none!important}}
+/* In dark, the daytime skies dim and every hero reads in light ink. */
+:root[data-theme=dark] .hero::before{content:"";position:absolute;inset:0;background:rgba(8,10,28,.42);z-index:1;pointer-events:none}
+:root[data-theme=dark] .hero{--hero-ink:var(--hero-ink-light)}
+:root[data-theme=dark] .has-hero .top .brand{color:var(--hero-ink-light)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .hero::before{content:"";position:absolute;inset:0;background:rgba(8,10,28,.42);z-index:1;pointer-events:none}
+  :root:not([data-theme=light]) .hero{--hero-ink:var(--hero-ink-light)}
+  :root:not([data-theme=light]) .has-hero .top .brand{color:var(--hero-ink-light)}
+}
+:root[data-theme=dark] .hero.tod-morning,:root[data-theme=dark] .hero.tod-afternoon{--hero-ink:var(--hero-ink-light)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero.tod-morning,:root:not([data-theme=light]) .hero.tod-afternoon{--hero-ink:var(--hero-ink-light)}}
