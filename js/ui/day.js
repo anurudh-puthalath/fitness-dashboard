@@ -34,7 +34,7 @@ function food(state, day) {
   if (!meals.length) return `<section class="section"><h2>Food</h2><p class="sub">Food not logged.</p></section>`;
   const t = dayTotals(day, ctxFor(state, day.date));
   const rows = meals.map(m => `<li class="meal"><div><strong>${esc(m.label || "Meal")}</strong><p>${esc(m.text || "")}</p></div><span class="mealnum">${esc(fmtInt(m.kcal || 0))}<br><span class="p">${esc(fmtInt(m.protein || 0))} g</span></span></li>`).join("");
-  const total = `<li class="mealtotal"><strong>Total, estimated</strong><span class="t">${esc(`${fmtInt(t.kcal)} kcal`)}, <span style="color:var(--coral)">${esc(`${fmtInt(t.protein)} g`)}</span></span></li>`;
+  const total = `<li class="mealtotal"><strong>Total, estimated</strong><span class="t">${esc(`${fmtInt(t.kcal)} kcal`)}, <span style="color:var(--prot)">${esc(`${fmtInt(t.protein)} g`)}</span></span></li>`;
   const energy = day.foodPartial ? `<p class="sub energy">Food partly logged, so there is no balance for this day.</p>`
     : t.balance == null ? "" : `<div class="grid2 energy"><div class="card amber stat"><div class="label">Burned, estimated</div><p class="big num">${esc(fmtInt(t.burn))}</p></div><div class="card tint ${t.balance <= 0 ? "green" : "coral"} stat"><div class="label">${t.balance <= 0 ? "Under burn" : "Over burn"}</div><p class="big num">${esc(fmtInt(Math.abs(t.balance)))}</p></div></div>`;
   return `<section class="section"><h2>Food <span class="sub">kcal and protein, estimated</span></h2><ul class="meals">${rows}${total}</ul>${energy}</section>`;

@@ -1,69 +1,76 @@
-/* Card stock, midnight edition: soft ivory paper, indigo-black ink, one midnight-indigo field for the
-   main thing, lavender for progress, peach for protein and warnings, indigo-blue links. Light and dark. */
+/* Obsidian and gold: Ice Grey paper (Obsidian Black in dark), obsidian ink, one brushed-graphite field
+   for the main thing, gold for the accent and for progress, cool steel for protein and the waist, and
+   Racing Red for warnings only. Light and dark. */
 :root{
   color-scheme:light dark;
-  --paper:light-dark(#F6F3EE,#121421);
-  --paper-2:light-dark(#EEEAE2,#181B2B);
-  --paper-3:light-dark(#E4DFD5,#212538);
-  --card:light-dark(#FCFAF6,#1A1D2E);
-  --ink:light-dark(#1E2236,#EDEAF2);
-  --ink-2:light-dark(#2B3049,#D9D5E2);
-  --muted:light-dark(#5D6175,#A4A6B8);
-  --rule:light-dark(#E3DED4,#2A2E44);
-  --edge:light-dark(#D3CDC0,#08090F);
-  --shadow:light-dark(rgba(30,34,54,.18),rgba(0,0,0,.55));
-  /* The one rich field: midnight indigo with ivory on it. */
-  --field:light-dark(#2E3A6B,#3A4886);--field-edge:light-dark(#1D2650,#232D5E);--field-ink:#F6F1EA;--field-line:rgba(246,241,234,.2);
-  --on-field-card:#F6F1EA;--on-field-ink:#1D2650;--on-field-muted:#5D6175;
-  /* Depth: brushed-metal indigo, bevel light from the top left, a soft glow on the paper. */
-  --field-metal:linear-gradient(150deg,#5465AC 0%,#3A4886 18%,#2B3768 52%,#1C2450 100%);
+  --paper:light-dark(#DFE5EB,#111217);
+  --paper-2:light-dark(#D4DBE3,#16171D);
+  --paper-3:light-dark(#C7D0DA,#1F2128);
+  --card:light-dark(#F3F6F9,#191A21);
+  --ink:light-dark(#111217,#DFE5EB);
+  --ink-2:light-dark(#252832,#C8D0D9);
+  --muted:light-dark(#555C68,#8F97A4);
+  --rule:light-dark(#CBD3DC,#272A33);
+  --edge:light-dark(#B5BFCA,#050507);
+  --shadow:light-dark(rgba(17,18,23,.18),rgba(0,0,0,.6));
+  /* The one rich field: brushed graphite with Ice Grey on it. */
+  --field:light-dark(#1A1C23,#22242C);--field-edge:light-dark(#0B0C10,#0B0C10);--field-ink:#DFE5EB;--field-line:rgba(223,229,235,.18);
+  --on-field-card:#DFE5EB;--on-field-ink:#111217;--on-field-muted:#555C68;
+  /* Depth: brushed graphite, bevel light from the top left, a soft glow on the paper. */
+  --field-metal:linear-gradient(150deg,#3B3E49 0%,#25272F 20%,#17181E 55%,#0D0E12 100%);
   --field-brush:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
   --sheen:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 35%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.06) 56%,transparent 70%);
-  --silver:linear-gradient(180deg,#FFFFFF 0%,#E9ECF6 42%,#B9C1DE 58%,#EEF0F8 100%);
+  --silver:linear-gradient(180deg,#FFFFFF 0%,#EEF2F6 42%,#B4BEC9 58%,#F1F4F7 100%);
   --bevel-field:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -3px 0 rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.06);
-  --card-top:light-dark(#FFFFFF,#24283B);--tint-hi:light-dark(#FFFFFF,#3A3F5A);
+  --card-top:light-dark(#FFFFFF,#23252D);--tint-hi:light-dark(#FFFFFF,#2F323C);
   --hi:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));
-  --lo:light-dark(rgba(30,34,54,.07),rgba(0,0,0,.4));
-  --paper-glow:light-dark(rgba(255,255,255,.9),rgba(90,105,180,.14));
+  --lo:light-dark(rgba(17,18,23,.07),rgba(0,0,0,.4));
+  --paper-glow:light-dark(rgba(255,255,255,.85),rgba(229,185,83,.06));
   /* Gold for the body map: dim for a helper, full for one day, glowing for two or more. */
   --gold-1:rgba(222,178,82,.42);--gold-2:#DDB04E;--gold-3:#F6CB5E;--gold-glow:rgba(246,203,94,.8);--gold-edge:#FFE6A8;
-  --mus-empty:rgba(246,241,234,.06);--mus-line:rgba(246,241,234,.38);
+  --mus-empty:rgba(223,229,235,.06);--mus-line:rgba(223,229,235,.38);
   /* Body map legend: dark bronze where untrained, then three golds, each with a highlight and a shadowed edge. */
   --bronze-hi:#7A5A2E;--bronze:#4E3818;--bronze-lo:#2A1D0C;
   --gold1-hi:#E2B867;--gold1:#A87C34;--gold1-lo:#5C4119;
   --gold2-hi:#FFE7A0;--gold2:#D9A945;--gold2-lo:#7A5418;
   --gold3-hi:#FFE2A0;--gold3:#F7A945;--gold3-lo:#A8501C;
   /* Layered glass and the ambient light behind it. */
-  --glass:light-dark(rgba(252,250,246,.58),rgba(28,32,52,.5));
-  --glass-strong:light-dark(rgba(252,250,246,.74),rgba(28,32,52,.68));
+  --glass:light-dark(rgba(243,246,249,.6),rgba(25,26,33,.55));
+  --glass-strong:light-dark(rgba(243,246,249,.76),rgba(25,26,33,.72));
   --glass-edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.1));
   --glass-blur:blur(22px) saturate(1.6);
-  --amb-a:light-dark(rgba(88,104,206,.26),rgba(82,98,210,.38));
-  --amb-b:light-dark(rgba(240,160,126,.3),rgba(238,140,108,.2));
-  --amb-c:light-dark(rgba(166,158,232,.3),rgba(150,138,236,.26));
+  --amb-a:light-dark(rgba(120,140,165,.26),rgba(90,110,140,.2));
+  --amb-b:light-dark(rgba(229,185,83,.24),rgba(229,185,83,.1));
+  --amb-c:light-dark(rgba(170,186,205,.32),rgba(130,150,175,.14));
   /* The hero's sky, by time of day, and the ink that reads on it. */
-  --sky-dawn:linear-gradient(180deg,#F2B99A 0%,#F6D7C4 38%,#E9E2EE 72%,#F6F3EE 100%);
-  --sky-day:linear-gradient(180deg,#8FA6E6 0%,#B9C6F0 40%,#E4E3F1 75%,#F6F3EE 100%);
-  --sky-dusk:linear-gradient(180deg,#2E3A6B 0%,#7A5C8E 40%,#E08E7A 74%,#F3C6A8 100%);
-  --sky-dark:linear-gradient(180deg,#0B1030 0%,#1A2250 45%,#2E3A6B 80%,#3A4886 100%);
-  --hero-ink-light:#F6F1EA;--hero-ink-dark:#1E2236;
-  --hill-1:#2E3A6B;--hill-2:#4A5AA0;--hill-3:#7F8CC8;
+  --sky-dawn:linear-gradient(180deg,#E3C58A 0%,#EADCBF 38%,#E2E4E4 72%,#DFE5EB 100%);
+  --sky-day:linear-gradient(180deg,#9FB3C8 0%,#C3D0DD 40%,#D9E1E9 75%,#DFE5EB 100%);
+  --sky-dusk:linear-gradient(180deg,#14151B 0%,#3E3F49 40%,#A9824E 74%,#E0C28A 100%);
+  --sky-dark:linear-gradient(180deg,#060709 0%,#0E0F13 45%,#17181E 80%,#22242C 100%);
+  --hero-ink-light:#DFE5EB;--hero-ink-dark:#111217;
+  --hill-1:#17181E;--hill-2:#2C2F38;--hill-3:#4E5460;
   --lift:0 1px 2px var(--shadow),0 10px 18px -12px var(--shadow),0 26px 40px -28px var(--shadow);
-  --blue:light-dark(#3B4FA0,#9DB0EE);--blue-bg:light-dark(#E1E6F5,#1D2442);--blue-ink:light-dark(#2A3A7A,#D6DEF7);
-  /* Peach for protein and warnings, lavender for progress and done. */
-  --coral:light-dark(#9E5030,#F0A585);--coral-bg:light-dark(#F8E0D3,#3B2721);--coral-ink:light-dark(#7A3B20,#F8D8C8);--coral-edge:light-dark(#E8C1AD,#08090F);
-  --mint:light-dark(#5A54A8,#A9A3E8);--mint-bg:light-dark(#E6E3F5,#25234A);--mint-ink:light-dark(#3B377A,#D9D6F7);--mint-edge:light-dark(#C9C4EA,#08090F);
+  /* Gold for the accent: links, focus, done days and progress. */
+  --accent:light-dark(#7A5812,#E3B856);--accent-bg:light-dark(#EADCB6,#2B2617);--accent-ink:light-dark(#4F3A0B,#F2DFAE);--accent-edge:light-dark(#CDB57A,#050507);
+  /* Cool steel for figures, chips, protein and the waist. */
+  --blue:light-dark(#3C4C60,#A9BBCE);--blue-bg:light-dark(#E9EEF3,#1B2029);--blue-ink:light-dark(#27323F,#D9E3EC);
+  /* Racing Red, for warnings only: over the burn, short, down. */
+  --coral:light-dark(#C8102E,#FF5C6C);--coral-bg:light-dark(#F8DCE0,#34161B);--coral-ink:light-dark(#8C0A1F,#FFD5DA);--coral-edge:light-dark(#EBB3BB,#050507);
+  --red-fill:#EF233C;
+  /* Progress and done take the gold. */
+  --mint:var(--accent);--mint-bg:var(--accent-bg);--mint-ink:var(--accent-ink);--mint-edge:var(--accent-edge);
+  --prot:var(--blue);--prot-bg:var(--blue-bg);--prot-ink:var(--blue-ink);--prot-ring:light-dark(#BCC7D3,#2A303A);
   /* The little sky beside the greeting. */
-  --sky-morning:light-dark(#F6E2D3,#2B2526);--sky-afternoon:light-dark(#E2E6F2,#1C2033);--sky-evening:light-dark(#F1D5CB,#2E2223);--sky-night:light-dark(#232A4A,#12162A);
-  --sun:light-dark(#E9A27A,#EBAE88);--sun-low:light-dark(#DE8466,#E7967A);--cloud:light-dark(#FCFAF6,#3A3F5A);--hill-far:light-dark(#8E95C4,#3A4270);--moon:#F6F1EA;
+  --sky-morning:light-dark(#EFE3C9,#24211B);--sky-afternoon:light-dark(#DCE4EC,#1A1D24);--sky-evening:light-dark(#EAD8BE,#26211C);--sky-night:light-dark(#1A1C24,#0D0E12);
+  --sun:light-dark(#D9A945,#E3B856);--sun-low:light-dark(#C98A3A,#D9963E);--cloud:light-dark(#F3F6F9,#2A2D37);--hill-far:light-dark(#9AA6B4,#2E323C);--moon:#DFE5EB;
 
-  /* Roles the screens use: weight and the day header are the indigo field, calories a plain card,
-     protein peach, steps lavender, sessions and figures blue. */
+  /* Roles the screens use: weight, the body map and the day header are the graphite field, calories a
+     plain card, protein steel, steps gold, sessions and figures steel. */
   --teal-bg:var(--field);--teal:var(--field-ink);--teal-ring:var(--field-line);--teal-ink:var(--field-ink);
   --amber-bg:var(--card);--amber:var(--field);--amber-ring:var(--paper-3);--amber-ink:var(--ink);
   --coral-ring:var(--coral-edge);
   --green-bg:var(--mint-bg);--green:var(--mint);--green-ring:var(--mint-edge);--green-ink:var(--mint-ink);
-  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#C5CBE6,#2E3758);--violet-ink:var(--blue-ink);
+  --violet-bg:var(--blue-bg);--violet:var(--blue);--violet-ring:light-dark(#BCC7D3,#2A303A);--violet-ink:var(--blue-ink);
   --up:var(--mint);--down:var(--coral);--same:var(--muted);--sub:var(--muted);--line:var(--rule);--bg:var(--paper);
 
   --display:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
@@ -76,6 +83,6 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 /* Gradients can't go through light-dark(): the dark metal is set here. */
-:root[data-theme=dark]{--field-metal:linear-gradient(150deg,#6676C2 0%,#4656A0 22%,#34428A 55%,#222C62 100%)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--field-metal:linear-gradient(150deg,#6676C2 0%,#4656A0 22%,#34428A 55%,#222C62 100%)}}
+:root[data-theme=dark]{--field-metal:linear-gradient(150deg,#474B57 0%,#30333C 22%,#22242B 55%,#17181D 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--field-metal:linear-gradient(150deg,#474B57 0%,#30333C 22%,#22242B 55%,#17181D 100%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

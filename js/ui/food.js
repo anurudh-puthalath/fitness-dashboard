@@ -25,7 +25,7 @@ function header(state, wk, rows) {
   const scale = w.avg == null ? "No weigh-ins" : ch == null ? `${w.avg.toFixed(2)} kg avg` : `${w.avg.toFixed(2)} kg, ${Math.abs(ch).toFixed(2)} ${ch < 0 ? "lighter" : ch > 0 ? "heavier" : "same"}`;
   return `<div class="grid2 food-head">
 <section class="card tint amber"><div class="label"><span class="tile">${ICONS.flame}</span>Average intake</div><p class="big num">${kcal == null ? "–" : fmtInt(kcal)}<small> kcal</small></p><p class="note">${esc(full.length ? `${full.length} fully logged day${full.length === 1 ? "" : "s"}` : "No fully logged days")}</p></section>
-<section class="card tint coral"><div class="label"><span class="tile">${ICONS.egg}</span>Average protein</div><p class="big num">${protein == null ? "–" : fmtInt(protein)}<small> g</small></p><p class="note">${esc(`Target ${state.settings.targets.proteinMin} to ${state.settings.targets.proteinMax} g`)}</p></section>
+<section class="card tint protein"><div class="label"><span class="tile">${ICONS.egg}</span>Average protein</div><p class="big num">${protein == null ? "–" : fmtInt(protein)}<small> g</small></p><p class="note">${esc(`Target ${state.settings.targets.proteinMin} to ${state.settings.targets.proteinMax} g`)}</p></section>
 <section class="card tint teal span2"><div class="label"><span class="tile">${ICONS.scale}</span>Week balance and the scale</div>
 <p class="balance"><span><span class="sub">Estimated balance</span><br><strong>${esc(balText)}</strong></span><span><span class="sub">Scale</span><br><strong class="${ch == null ? "" : ch < 0 ? "up" : ch > 0 ? "down" : ""}">${esc(scale)}</strong>${w.count && w.few ? ` <span class="chip">few readings</span>` : ""}</span></p></section>
 </div>`;
@@ -70,7 +70,7 @@ export function renderFood(el, state) {
 <h2>Week of ${esc(fmtShortDate(wk))}</h2><button class="iconbtn" data-step="7" aria-label="Next week"${wk >= last ? " disabled" : ""}>${ICONS.next}</button></div>
 ${header(state, wk, rows)}
 <div class="section"><h2>Day by day</h2><div class="list flist">${rows.map(r => row(state, r, maxKcal, maxSteps)).join("")}</div>
-<p class="sub legend"><span class="key amber"></span> eaten, coral when over the burn. <b class="mark inline"></b> estimated burn. <span class="key green"></span> steps, the line at ${fmtInt(state.settings.targets.steps)}. All kcal and protein are estimates.</p></div>`;
+<p class="sub legend"><span class="key amber"></span> eaten, red when over the burn. <b class="mark inline"></b> estimated burn. <span class="key green"></span> steps, the line at ${fmtInt(state.settings.targets.steps)}. All kcal and protein are estimates.</p></div>`;
   for (const b of el.querySelectorAll("[data-step]")) {
     b.addEventListener("click", () => {
       state.view.foodWeek = addDays(wk, Number(b.dataset.step));

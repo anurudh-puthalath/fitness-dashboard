@@ -150,7 +150,7 @@ function todayCards(state, today) {
   const grades = focus && focus.feedback ? gradeText(focus.feedback) : "";
   const cards = [
     stat({ title: "Eaten", value: tot.kcal, unit: "kcal", note: kcalNote, pct: tot.burn ? (tot.kcal / tot.burn) * 100 : null }),
-    stat({ color: "coral", title: "Protein", value: tot.protein, unit: "g",
+    stat({ color: "protein", title: "Protein", value: tot.protein, unit: "g",
       note: tot.protein == null ? "" : `Target ${t.proteinMin} to ${t.proteinMax} g`, pct: tot.protein == null ? null : (tot.protein / t.proteinMin) * 100,
       chip: focus && focus.foodPartial && tot.protein != null ? "partly logged" : "" }),
     stat({ color: "green", title: "Steps", value: focus ? focus.steps : null, unit: "",
