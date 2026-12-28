@@ -25,6 +25,9 @@
   --hi:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));
   --lo:light-dark(rgba(30,34,54,.07),rgba(0,0,0,.4));
   --paper-glow:light-dark(rgba(255,255,255,.9),rgba(90,105,180,.14));
+  /* Gold for the body map: dim for a helper, full for one day, glowing for two or more. */
+  --gold-1:rgba(222,178,82,.42);--gold-2:#DDB04E;--gold-3:#F6CB5E;--gold-glow:rgba(246,203,94,.8);--gold-edge:#FFE6A8;
+  --mus-empty:rgba(246,241,234,.06);--mus-line:rgba(246,241,234,.38);--body-fill:rgba(246,241,234,.1);
   /* Layered glass and the ambient light behind it. */
   --glass:light-dark(rgba(252,250,246,.58),rgba(28,32,52,.5));
   --glass-strong:light-dark(rgba(252,250,246,.74),rgba(28,32,52,.68));

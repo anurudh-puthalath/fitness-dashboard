@@ -54,7 +54,8 @@ async function render(reason = "nav") {
   try {
     const mod = await import(path);
     if (token !== renderToken) return;
-    state.now = new Date();
+    // Previews can pin "now" so a past week shows; the live site always uses the real time.
+    state.now = window.FD_PREVIEW_NOW ? new Date(window.FD_PREVIEW_NOW) : new Date();
     if (route.name !== "home") hideHero();
     viewEl.innerHTML = "";
     viewEl.classList.toggle("enter", reason !== "data");

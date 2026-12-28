@@ -2,6 +2,8 @@
 import { todayIST, weekStart, addDays, daysBetween, weekday } from "../lib/dates.js";
 import { weekWeight, weekChange, dayTotals, latestKg } from "../lib/metrics.js";
 import { heroHTML } from "./banner.js";
+import { weekMuscles } from "../lib/muscles.js";
+import { anatomyHTML, muscleDetail } from "./anatomy.js";
 import { weekStrip } from "../lib/week.js";
 import { nextSession } from "../lib/rotation.js";
 import { lineChartSVG } from "./charts.js";
@@ -85,6 +87,36 @@ function weekTiles(state, today) {
     return `<li style="--i:${i}">${href ? `<a class="wk ${t.state}"${href} ${aria}>${inner}</a>` : `<span class="wk ${t.state}" role="img" ${aria}>${inner}</span>`}</li>`;
   }).join("");
   return `<ol class="week" aria-label="This week">${tiles}</ol>`;
+}
+
+function muscleCard(state, today) {
+  const week = weekMuscles(state.days, today);
+  state.view.muscleWeek = week;
+  return `<section class="card tint teal musclemap"><div class="label">This week’s muscles</div>
+<p class="sub">Gold where you’ve trained since Monday, brighter the more days. Tap a muscle for its days.</p>
+${anatomyHTML(week)}
+<ul class="mlegend" aria-label="Key"><li><i class="sw lv-0"></i>Not yet</li><li><i class="sw lv-1"></i>Helper only</li><li><i class="sw lv-2"></i>1 day</li><li><i class="sw lv-3"></i>2 or more</li></ul>
+<div class="mdetail" aria-live="polite"></div></section>`;
+}
+
+// Tap or Enter on a muscle shows its days below the figures; again hides them.
+function wireMuscles(root, state) {
+  const card = root.querySelector(".musclemap");
+  if (!card) return;
+  const pick = g => {
+    const id = g.dataset.m, again = g.classList.contains("sel");
+    card.querySelectorAll(".mus.sel").forEach(x => x.classList.remove("sel"));
+    const box = card.querySelector(".mdetail");
+    if (again) { box.innerHTML = ""; box.classList.remove("on"); return; }
+    card.querySelectorAll(`.mus[data-m="${id}"]`).forEach(x => x.classList.add("sel"));
+    box.innerHTML = muscleDetail(id, state.view.muscleWeek);
+    box.classList.add("on");
+  };
+  card.addEventListener("click", e => { const g = e.target.closest(".mus"); if (g) pick(g); });
+  card.addEventListener("keydown", e => {
+    const g = e.target.closest(".mus");
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); }
+  });
 }
 
 function stat({ color, title, value, unit, note, pct, chip, cls = "" }) {
@@ -178,9 +210,10 @@ export function renderHome(el, state) {
     hero.hidden = false;
     document.body.classList.add("has-hero");
   }
-  body.innerHTML = `<div class="home-main"><div class="${waist ? "withwaist" : ""}">${weightCard(state, today)}${waist}</div></div>
+  body.innerHTML = `<div class="home-main"><div class="${waist ? "withwaist" : ""}">${weightCard(state, today)}${waist}</div>${muscleCard(state, today)}</div>
 <div class="home-side">${todayCards(state, today)}${lastOfNext(state, today)}${recent(state, today)}</div>`;
   el.append(body);
+  wireMuscles(body, state);
   fitChart(el, state);
   if (!state.view.homeResize) {
     let t;
