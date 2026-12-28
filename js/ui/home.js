@@ -4,6 +4,7 @@ import { weekWeight, weekChange, dayTotals, latestKg } from "../lib/metrics.js";
 import { heroHTML } from "./banner.js";
 import { weekMuscles } from "../lib/muscles.js";
 import { anatomyHTML, muscleDetail } from "./anatomy.js";
+import { paintFigures, muscleAt } from "./bodyRender.js";
 import { weekStrip } from "../lib/week.js";
 import { nextSession } from "../lib/rotation.js";
 import { lineChartSVG } from "./charts.js";
@@ -99,24 +100,28 @@ ${anatomyHTML(week)}
 <div class="mdetail" aria-live="polite"></div></section>`;
 }
 
-// Tap or Enter on a muscle shows its days below the figures; again hides them.
+// A tap on a figure (or a muscle button, for keyboards) outlines that muscle on both figures and
+// shows its days below; tapping it again hides them.
 function wireMuscles(root, state) {
   const card = root.querySelector(".musclemap");
   if (!card) return;
-  const pick = g => {
-    const key = g.dataset.m, ids = key.split(" "), again = g.classList.contains("sel");
-    card.querySelectorAll(".mus.sel").forEach(x => x.classList.remove("sel"));
-    const box = card.querySelector(".mdetail");
-    if (again) { box.innerHTML = ""; box.classList.remove("on"); return; }
-    // Every region sharing a muscle lights up, so side delts show on both figures.
-    card.querySelectorAll(".mus").forEach(x => { if (x.dataset.m.split(" ").some(i => ids.includes(i))) x.classList.add("sel"); });
-    box.innerHTML = muscleDetail(key, state.view.muscleWeek);
-    box.classList.add("on");
+  const week = state.view.muscleWeek, box = card.querySelector(".mdetail");
+  let current = null;
+  paintFigures(card, week);
+  const pick = id => {
+    current = id === current ? null : id;
+    card.querySelectorAll(".mbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === current)));
+    paintFigures(card, week, current ? [current] : []);
+    box.innerHTML = current ? muscleDetail(current, week) : "";
+    box.classList.toggle("on", !!current);
   };
-  card.addEventListener("click", e => { const g = e.target.closest(".mus"); if (g) pick(g); });
-  card.addEventListener("keydown", e => {
-    const g = e.target.closest(".mus");
-    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); }
+  card.addEventListener("click", e => {
+    const btn = e.target.closest(".mbtn");
+    if (btn) return pick(btn.dataset.m);
+    const c = e.target.closest("canvas.body");
+    if (!c) return;
+    const r = c.getBoundingClientRect(), id = muscleAt(c.closest("[data-view]").dataset.view, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    if (id) pick(id);
   });
 }
 

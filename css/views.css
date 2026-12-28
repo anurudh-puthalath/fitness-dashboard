@@ -352,28 +352,30 @@ body:has(.hero.tod-evening:not([hidden])) .top .brand,body:has(.hero.tod-night:n
 .musclemap .sub{color:var(--field-ink);opacity:.8;margin:4px 0 0}
 .anatomy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .anatomy figure{margin:0;display:flex;flex-direction:column;align-items:center}
-.anatomy svg{width:100%;max-width:230px;height:auto;overflow:visible}
-.anatomy figcaption{margin-top:4px;font-size:13px;font-weight:700;opacity:.75}
-.anatomy svg{filter:drop-shadow(0 10px 14px rgba(5,8,30,.45)) drop-shadow(0 2px 3px rgba(5,8,30,.4))}
-.anatomy .bodypart{pointer-events:none}
-.mus{cursor:pointer;outline:none;transition:opacity 200ms var(--ease-snap)}
-.mus polygon{stroke:transparent;stroke-width:.4;stroke-linejoin:round;transition:stroke 160ms var(--ease-snap)}
-.mus.lv-0 polygon{stroke:var(--mus-line);stroke-width:.35;stroke-dasharray:1.2 1.2}
-.mus.lv-2{filter:drop-shadow(0 0 1.2px var(--gold-glow))}
-.mus.lv-3{filter:drop-shadow(0 0 1.6px var(--gold-glow)) drop-shadow(0 0 4.5px var(--gold-glow));animation:gold-pulse 2.8s ease-in-out infinite alternate}
-@keyframes gold-pulse{from{opacity:.88}to{opacity:1}}
-.mus:hover polygon,.mus.sel polygon{stroke:#FFFFFF;stroke-width:.7;stroke-dasharray:none}
-.mus:focus-visible polygon{stroke:#FFFFFF;stroke-width:1;stroke-dasharray:none}
+.anatomy .bodyfig{position:relative;width:100%;max-width:240px;aspect-ratio:520/1071}
+.anatomy .bodyfig::before{content:"";position:absolute;left:14%;right:14%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,120,.34),rgba(255,206,120,.1) 60%,transparent);box-shadow:0 0 0 1px rgba(255,214,150,.16)}
+.anatomy canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 420ms var(--ease-snap)}
+.anatomy .ready canvas{opacity:1}
+.anatomy canvas.body{cursor:pointer;filter:drop-shadow(0 12px 14px rgba(5,8,30,.5)) drop-shadow(0 2px 3px rgba(5,8,30,.35))}
+.anatomy canvas.glow{pointer-events:none;filter:blur(7px);mix-blend-mode:screen}
+.anatomy .ready canvas.glow{animation:gold-pulse 2.8s ease-in-out infinite alternate}
+@keyframes gold-pulse{from{opacity:.6}to{opacity:1}}
+.anatomy figcaption{margin-top:6px;font-size:13px;font-weight:700;opacity:.75}
+.mbtns{list-style:none;margin:0;padding:0;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mbtns:focus-within{position:static;width:auto;height:auto;clip:auto;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mbtn{font:inherit;font-size:13px;font-weight:600;line-height:1;color:inherit;background:rgba(246,241,234,.12);border:0;border-radius:999px;padding:8px 12px}
+.mbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mbtn[aria-pressed="true"]{background:rgba(246,241,234,.3)}
 .mlegend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;font-size:13px;font-weight:700}
 .mlegend li{display:inline-flex;align-items:center;gap:6px}
 .mlegend .sw{width:16px;height:10px;border-radius:5px;display:inline-block}
-.mlegend .sw.lv-0{background:radial-gradient(circle at 35% 30%,var(--steel-hi),var(--steel) 55%,var(--steel-lo));box-shadow:inset 0 0 0 1px var(--mus-line)}
+.mlegend .sw.lv-0{background:radial-gradient(circle at 35% 30%,var(--bronze-hi),var(--bronze) 55%,var(--bronze-lo));box-shadow:inset 0 0 0 1px var(--mus-line)}
 .mlegend .sw.lv-1{background:radial-gradient(circle at 35% 30%,var(--gold1-hi),var(--gold1) 55%,var(--gold1-lo))}
 .mlegend .sw.lv-2{background:radial-gradient(circle at 35% 30%,var(--gold2-hi),var(--gold2) 55%,var(--gold2-lo))}
-.mlegend .sw.lv-3{background:radial-gradient(circle at 35% 30%,var(--gold3-hi),var(--gold3) 55%,var(--gold3-lo));box-shadow:0 0 8px var(--gold-glow)}
+.mlegend .sw.lv-3{background:radial-gradient(circle at 35% 30%,var(--gold3-hi),var(--gold3) 55%,var(--gold3-lo));box-shadow:0 0 8px rgba(255,122,46,.9)}
 .mdetail{display:none;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(246,241,234,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 .mdetail.on{display:block;animation:rise .3s var(--ease-snap) both}
 .mdetail strong{font:600 17px/1.2 var(--display)}
 .mdetail span{opacity:.8;font-size:14px;margin-left:6px}
 .mdetail ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
-@media (prefers-reduced-motion:reduce){.mus.lv-3{animation:none}}
+@media (prefers-reduced-motion:reduce){.anatomy .ready canvas.glow{animation:none}.anatomy canvas{transition:none}}

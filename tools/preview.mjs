@@ -19,7 +19,7 @@ const settingsJson = existsSync("data/settings.json") ? readFileSync("data/setti
 rmSync(out, { recursive: true, force: true });
 const appDir = mode === "app" ? out : `${out}/app`;
 mkdirSync(out, { recursive: true });
-for (const f of ["index.html", "css", "js", "icons", "manifest.webmanifest"]) cpSync(f, `${appDir}/${f}`, { recursive: true });
+for (const f of ["index.html", "css", "js", "icons", "img", "manifest.webmanifest"]) cpSync(f, `${appDir}/${f}`, { recursive: true });
 const inject = `<style>*,*::before,*::after{animation-delay:-60s!important;animation-play-state:paused!important}</style><script>window.FD_PREVIEW_DAYS=${json};window.FD_PREVIEW_SETTINGS=${settingsJson};window.FD_PREVIEW_VIEW=${JSON.stringify(JSON.parse(view)).replace(/</g, "\\u003c")};
 (function(){var m=/[?&]y=(\\d+)/.exec(location.search);if(!m)return;var y=+m[1];var n=0;var t=setInterval(function(){window.scrollTo(0,y);if(++n>40)clearInterval(t)},50)})();</script>`;
 const html = readFileSync(`${appDir}/index.html`, "utf8").replace('<script type="module" src="js/main.js"></script>', `${inject}\n<script type="module" src="js/main.js"></script>`);

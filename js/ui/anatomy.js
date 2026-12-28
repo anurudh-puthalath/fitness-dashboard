@@ -1,74 +1,28 @@
-// The body map on Home: realistic front and back figures whose muscles glow gold by how much of
-// this week they've had. Outlines come from bodyShapes.js; the shading is per muscle (a gradient lit
-// from the top left) plus one lighting filter over each figure for a sculpted sheen.
+// The body map on Home: lifelike gold front and back figures (renders of the open Z-Anatomy model,
+// CC BY-SA 4.0) shaded by bodyRender.js from how much of this week each muscle has had.
 import { MUSCLES } from "../lib/muscles.js";
 import { esc, fmtDay } from "./format.js";
-import { FRONT_SHAPES, BACK_SHAPES } from "./bodyShapes.js";
 
-// Outline name → the muscles it shows. Names left out (head, neck, knees) are drawn as body only.
-export const REGIONS = {
-  front: {
-    CHEST: ["chest"], FRONT_DELTOIDS: ["front-delts", "side-delts"], BICEPS: ["biceps"], TRICEPS: ["triceps"],
-    FOREARM: ["forearms"], ABS: ["abs"], OBLIQUES: ["obliques"], QUADRICEPS: ["quads"], ABDUCTORS: ["adductors"], CALVES: ["calves"],
-  },
-  back: {
-    TRAPEZIUS: ["traps"], BACK_DELTOIDS: ["rear-delts", "side-delts"], UPPER_BACK: ["upper-back", "lats"], LOWER_BACK: ["lower-back"],
-    TRICEPS: ["triceps"], FOREARM: ["forearms"], GLUTEAL: ["glutes"], ABDUCTOR: ["glutes"], HAMSTRING: ["hamstrings"],
-    CALVES: ["calves"], LEFT_SOLEUS: ["calves"], RIGHT_SOLEUS: ["calves"],
-  },
-};
 const LABEL = Object.fromEntries(MUSCLES.map(m => [m.id, m.label]));
-const regionLabel = ids => (ids.length === 1 ? LABEL[ids[0]] : ids[0] === "upper-back" ? "Upper back and lats"
-  : ids[0] === "front-delts" ? "Shoulders, front and side" : "Shoulders, rear and side");
 
-function aria(ids, week) {
-  const days = new Set(ids.flatMap(id => week[id].days));
-  const label = regionLabel(ids);
-  if (!days.size) return `${label}: not trained yet this week`;
-  const main = ids.some(id => week[id].hits.some(h => h.role === "main"));
-  return `${label}: trained ${days.size} day${days.size === 1 ? "" : "s"} this week${main ? "" : ", as a helper"}`;
+function aria(id, week) {
+  const m = week[id];
+  if (!m.days.length) return `${LABEL[id]}: not trained yet this week`;
+  const main = m.hits.some(h => h.role === "main");
+  return `${LABEL[id]}: trained ${m.days.length} day${m.days.length === 1 ? "" : "s"} this week${main ? "" : ", as a helper"}`;
 }
 
-// Per-level fills: a highlight up and to the left, falling to a shadowed edge. Gradients are sized
-// to each muscle, so every one reads as a rounded volume.
-const STOPS = {
-  body: ["--steel-hi", "--steel", "--steel-lo"],
-  0: ["--steel-hi", "--steel", "--steel-lo"],
-  1: ["--gold1-hi", "--gold1", "--gold1-lo"],
-  2: ["--gold2-hi", "--gold2", "--gold2-lo"],
-  3: ["--gold3-hi", "--gold3", "--gold3-lo"],
-};
-function defs(view) {
-  const grads = Object.entries(STOPS).map(([k, [a, b, c]]) =>
-    `<radialGradient id="${view}-${k}" cx=".36" cy=".26" r=".9" fx=".3" fy=".2"><stop offset="0" style="stop-color:var(${a})"/><stop offset=".55" style="stop-color:var(${b})"/><stop offset="1" style="stop-color:var(${c})"/></radialGradient>`).join("");
-  // Specular light from above the left shoulder, on a softened copy of the shapes' alpha as height.
-  const lit = `<filter id="lit-${view}" x="-8%" y="-4%" width="116%" height="108%" color-interpolation-filters="sRGB">
-<feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="h"/>
-<feSpecularLighting in="h" surfaceScale="2.4" specularConstant="0.85" specularExponent="20" lighting-color="#ffffff" result="s"><fePointLight x="18" y="-24" z="70"/></feSpecularLighting>
-<feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/>
-<feComposite in="SourceGraphic" in2="sp" operator="arithmetic" k1="0" k2="1" k3="0.6" k4="0"/></filter>`;
-  return `<defs>${grads}${lit}</defs>`;
-}
+const figure = view => `<figure data-view="${view}"><div class="bodyfig"><canvas class="body" aria-hidden="true"></canvas><canvas class="glow" aria-hidden="true"></canvas></div><figcaption>${view === "front" ? "Front" : "Back"}</figcaption></figure>`;
 
-function figure(view, shapes, week) {
-  const regions = REGIONS[view];
-  const parts = shapes.map(({ muscle, points }) => {
-    const ids = regions[muscle];
-    const polys = lv => points.map(p => `<polygon points="${p}" fill="url(#${view}-${lv})"/>`).join("");
-    if (!ids) return `<g class="bodypart">${polys("body")}</g>`;
-    const level = Math.max(...ids.map(id => week[id].level));
-    return `<g data-m="${ids.join(" ")}" class="mus lv-${level}" role="button" tabindex="0" aria-label="${esc(aria(ids, week))}">${polys(level)}</g>`;
-  }).join("");
-  return `<figure class="fig-${view}"><svg viewBox="0 0 100 200" focusable="false">${defs(view)}<g filter="url(#lit-${view})">${parts}</g></svg><figcaption>${view === "front" ? "Front" : "Back"}</figcaption></figure>`;
-}
-
-// Both figures for a week from weekMuscles().
+// Both figures for a week from weekMuscles(), plus one button per muscle for keyboards and screen
+// readers (hidden until one has focus).
 export function anatomyHTML(week) {
-  return `<div class="anatomy">${figure("front", FRONT_SHAPES, week)}${figure("back", BACK_SHAPES, week)}</div>`;
+  const buttons = MUSCLES.map(m => `<li><button type="button" class="mbtn" data-m="${m.id}" aria-label="${esc(aria(m.id, week))}">${esc(m.label)}</button></li>`).join("");
+  return `<div class="anatomy">${figure("front")}${figure("back")}</div><ul class="mbtns" aria-label="Muscles">${buttons}</ul>`;
 }
 
 // What a tapped region shows: for each of its muscles, the days, sessions and exercises this week.
-// key is the region's data-m: one muscle id, or several separated by spaces.
+// key is a muscle id, or several separated by spaces.
 export function muscleDetail(key, week) {
   const ids = String(key).split(" ").filter(id => week[id]);
   if (!ids.length) return "";

@@ -29,4 +29,4 @@ Dates are text in the form `2026-12-24` (type a leading `'` by hand). Keep the c
 
 No build step. `npm test` runs the tests (Node 22). `python3 -m http.server` serves the page; for sign-in to work locally, add that address to the OAuth client's authorised JavaScript origins.
 
-The body map's muscle outlines come from [react-body-highlighter](https://github.com/giavinh79/react-body-highlighter) (MIT License, © 2020 GV79); the notice is kept in `js/ui/bodyShapes.js`.
+The gold figures in `img/body/` are renders of the [Z-Anatomy](https://github.com/LluisV/Z-Anatomy) models by Lluís Vinent Juanico and the Z-Anatomy project, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The renders and their colour maps are shared under the same licence. `tools/render-body.py` makes them.
