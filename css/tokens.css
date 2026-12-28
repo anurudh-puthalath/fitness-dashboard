@@ -27,7 +27,12 @@
   --paper-glow:light-dark(rgba(255,255,255,.9),rgba(90,105,180,.14));
   /* Gold for the body map: dim for a helper, full for one day, glowing for two or more. */
   --gold-1:rgba(222,178,82,.42);--gold-2:#DDB04E;--gold-3:#F6CB5E;--gold-glow:rgba(246,203,94,.8);--gold-edge:#FFE6A8;
-  --mus-empty:rgba(246,241,234,.06);--mus-line:rgba(246,241,234,.38);--body-fill:rgba(246,241,234,.1);
+  --mus-empty:rgba(246,241,234,.06);--mus-line:rgba(246,241,234,.38);
+  /* The figure: blued steel where untrained, then three golds, each with a highlight and a shadowed edge. */
+  --steel-hi:#8B96CC;--steel:#4F5C9C;--steel-lo:#232C5C;
+  --gold1-hi:#D9C08A;--gold1:#9C8150;--gold1-lo:#4F4130;
+  --gold2-hi:#FFE7A0;--gold2:#D9A945;--gold2-lo:#7A5418;
+  --gold3-hi:#FFF7DA;--gold3:#F7C955;--gold3-lo:#A0701C;
   /* Layered glass and the ambient light behind it. */
   --glass:light-dark(rgba(252,250,246,.58),rgba(28,32,52,.5));
   --glass-strong:light-dark(rgba(252,250,246,.74),rgba(28,32,52,.68));

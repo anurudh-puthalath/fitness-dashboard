@@ -104,12 +104,13 @@ function wireMuscles(root, state) {
   const card = root.querySelector(".musclemap");
   if (!card) return;
   const pick = g => {
-    const id = g.dataset.m, again = g.classList.contains("sel");
+    const key = g.dataset.m, ids = key.split(" "), again = g.classList.contains("sel");
     card.querySelectorAll(".mus.sel").forEach(x => x.classList.remove("sel"));
     const box = card.querySelector(".mdetail");
     if (again) { box.innerHTML = ""; box.classList.remove("on"); return; }
-    card.querySelectorAll(`.mus[data-m="${id}"]`).forEach(x => x.classList.add("sel"));
-    box.innerHTML = muscleDetail(id, state.view.muscleWeek);
+    // Every region sharing a muscle lights up, so side delts show on both figures.
+    card.querySelectorAll(".mus").forEach(x => { if (x.dataset.m.split(" ").some(i => ids.includes(i))) x.classList.add("sel"); });
+    box.innerHTML = muscleDetail(key, state.view.muscleWeek);
     box.classList.add("on");
   };
   card.addEventListener("click", e => { const g = e.target.closest(".mus"); if (g) pick(g); });

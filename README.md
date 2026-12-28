@@ -28,3 +28,5 @@ Dates are text in the form `2026-12-24` (type a leading `'` by hand). Keep the c
 ## Run it
 
 No build step. `npm test` runs the tests (Node 22). `python3 -m http.server` serves the page; for sign-in to work locally, add that address to the OAuth client's authorised JavaScript origins.
+
+The body map's muscle outlines come from [react-body-highlighter](https://github.com/giavinh79/react-body-highlighter) (MIT License, © 2020 GV79); the notice is kept in `js/ui/bodyShapes.js`.
