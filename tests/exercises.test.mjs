@@ -86,3 +86,8 @@ test("26 Dec's \"Leg curl together\" is the two-legged leg curl machine, not the
   assert.equal(lookup("Leg curl together").name, "Leg curl machine");
   assert.equal(lookup("Leg curl").name, "Single-leg curl machine");
 });
+
+test("29 Dec names: the row machine and the DB forearm rotation", () => {
+  assert.equal(canonicalName("Row machine"), "Machine row (two-arm)");
+  assert.equal(canonicalName("DB rotate"), "Wrist rotation");
+});
