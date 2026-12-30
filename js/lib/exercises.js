@@ -36,7 +36,7 @@ const PLAN = [
   ["Reverse curl (EZ bar)", "forearms", ["Pull B"], ["Reverse curl z bar", "Reverse curl z", "Z-bar", "Reverse curl"]],
   ["DB wrist curl", "forearms", ["Pull A"], ["Forearms curl", "Forearms curl machine", "Forearms machine curl", "DB forearms curl", "Machine forearms curl"]],
   ["Back squat", "quads", ["Legs A", "Legs B"], ["Squats", "Squat"]],
-  ["DB Romanian deadlift", "hamstrings", ["Legs A", "Legs B"], ["RDL", "RDL DB"]],
+  ["DB Romanian deadlift", "hamstrings", ["Legs A", "Legs B"], ["RDL", "RDL DB", "Romanian DB"]],
   ["Bulgarian split squat (DB)", "quads", ["Legs B"], ["Bulgarian DB", "Bulgarian"]],
   ["Single-leg curl machine", "hamstrings", ["Legs A", "Legs B"], ["Leg curl single", "Leg curl", "Cable leg curl", "Single leg curl"]],
   ["Leg extension", "quads", ["Legs A", "Legs B"], []],

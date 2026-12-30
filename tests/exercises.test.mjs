@@ -96,3 +96,7 @@ test("30 Dec: single-leg extension is its own lift, not the two-legged one", () 
   assert.equal(canonicalName("Single leg extension"), "Single-leg extension");
   assert.equal(canonicalName("Leg extension"), "Leg extension");
 });
+
+test("30 Dec: Romanian DB is the DB Romanian deadlift", () => {
+  assert.equal(canonicalName("Romanian DB"), "DB Romanian deadlift");
+});
