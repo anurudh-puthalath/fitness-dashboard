@@ -45,3 +45,8 @@ test("each muscle lists the days and exercises that hit it", () => {
     ["2026-12-23", "Push B", "Incline bar press", "main"], ["2026-12-23", "Push B", "Decline cable press", "main"]]);
   assert.deepEqual(w.chest.days, ["2026-12-21", "2026-12-23"]);
 });
+
+test("single-leg extension trains the quads", async () => {
+  const { targetsOf } = await import("../js/lib/muscles.js");
+  assert.deepEqual(targetsOf("Single leg extension").main, ["quads"]);
+});

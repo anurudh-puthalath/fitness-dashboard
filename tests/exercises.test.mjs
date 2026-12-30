@@ -91,3 +91,8 @@ test("29 Dec names: the row machine and the DB forearm rotation", () => {
   assert.equal(canonicalName("Row machine"), "Machine row (two-arm)");
   assert.equal(canonicalName("DB rotate"), "Wrist rotation");
 });
+
+test("30 Dec: single-leg extension is its own lift, not the two-legged one", () => {
+  assert.equal(canonicalName("Single leg extension"), "Single-leg extension");
+  assert.equal(canonicalName("Leg extension"), "Leg extension");
+});

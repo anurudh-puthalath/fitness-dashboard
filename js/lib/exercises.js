@@ -53,6 +53,7 @@ const HISTORY = [
   ["Behind-the-back barbell wrist curl", "forearms", ["Forearms back"]],
   ["Barbell wrist curl", "forearms", ["Forearms bb curl"]],
   ["Leg curl machine", "hamstrings", ["Leg curl together", "Leg curl both legs", "Leg curl both"]],
+  ["Single-leg extension", "quads", ["Single leg extension", "Leg extension single", "Single leg ext"]],
   ["Hammer rope curl", "biceps", ["Hammer TW"]],
   ["Machine curl", "biceps", ["Machine pull back"]],
   ["Preacher DB curl", "biceps", ["Preacher DB"]],

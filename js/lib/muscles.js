@@ -52,7 +52,7 @@ const TARGETS = {
   "Back squat": T(["quads"], ["glutes", "adductors"]), "Bulgarian split squat (DB)": T(["quads", "glutes"], ["hamstrings"]),
   "DB Romanian deadlift": T(["hamstrings"], ["glutes", "lower-back"]),
   "Single-leg curl machine": T(["hamstrings"], ["calves"]), "Leg curl machine": T(["hamstrings"], ["calves"]),
-  "Leg extension": T(["quads"]), "Standing calf raise": T(["calves"]),
+  "Leg extension": T(["quads"]), "Single-leg extension": T(["quads"]), "Standing calf raise": T(["calves"]),
   "Cable crunch": T(["abs"]), "Vertical knee raise": T(["abs"], ["obliques"]), "Incline leg raise": T(["abs"], ["obliques"]),
   "Decline crunches": T(["abs"]), "Russian twists": T(["obliques"], ["abs"]), "Side crunches": T(["obliques"], ["abs"]),
   "Adductor": T(["adductors"]), "Abductor": T(["glutes"]),
