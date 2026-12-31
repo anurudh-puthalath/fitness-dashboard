@@ -17,7 +17,7 @@ const PLAN = [
   ["Dips", "chest", ["Push B"], ["Dip"]],
   ["Overhead DB triceps extension", "triceps", ["Push A"], ["Single overhead Tricep DB", "Overhead DB", "Single overhead DB", "Overhead DB triceps"]],
   ["Cable pushdown", "triceps", ["Push A"], ["Tricep push down", "Tricep push down cable", "Push down", "Push down machine"]],
-  ["Single-arm cable pushdown", "triceps", ["Push B"], ["Single arm tricep pushdown", "Single push down", "Single pushdown cable", "Single cable pushdown", "Single tricep pushdown cable"]],
+  ["Single-arm cable pushdown", "triceps", ["Push B"], ["Single arm tricep pushdown", "Single push down", "Single pushdown cable", "Single cable pushdown", "Single tricep pushdown cable", "Single pushdown"]],
   ["Skull crusher (EZ bar)", "triceps", ["Push B"], ["Skullcrusher", "Skull crusher Z bar", "Skull crusher"]],
   ["Pull-up", "back", ["Pull A"], ["Pull-ups", "Pull up", "Pull ups"]],
   ["Lat pulldown", "back", ["Pull A"], ["Pull down bb", "Lat pulldown bb", "Pull down", "Plate loaded lat pulldown", "Lat pulldown plate"]],
